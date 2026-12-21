@@ -4,27 +4,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f6f3e9">
+  <meta name="theme-color" content="#eee9dc">
   <title>CALM | Found a Wild Animal?</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --cream: #f6f3e9;
-      --paper: #fffdf7;
-      --sage: #82977a;
-      --sage-light: #e8eee2;
-      --sage-dark: #405943;
-      --terracotta: #bd8067;
-      --terracotta-light: #f4e8df;
-      --sand: #e8dcc7;
-      --ink: #354238;
-      --muted: #777d6f;
-      --line: #e8e3d6;
-      --yellow: #f3ebd5;
+      --paper: #eee9dc;
+      --paper-light: #f8f5ed;
+      --paper-dark: #e4ddcc;
+      --ink: #343d32;
+      --muted: #747667;
+      --moss: #66765a;
+      --moss-dark: #40513e;
+      --sage: #cbd0b9;
+      --blue: #829baa;
+      --blue-light: #e3e9e9;
+      --rust: #a96f58;
+      --rust-light: #f0e3da;
+      --line: #d8d1c0;
+      --white: #fffdf7;
     }
 
     * {
@@ -37,112 +39,119 @@
 
     body {
       margin: 0;
-      background: var(--cream);
       color: var(--ink);
+      background:
+        radial-gradient(ellipse at 10% 15%, rgba(255,255,255,.45), transparent 35%),
+        radial-gradient(ellipse at 90% 55%, rgba(195,184,157,.12), transparent 40%),
+        var(--paper);
       font-family: "DM Sans", sans-serif;
       font-size: 16px;
       line-height: 1.75;
     }
 
     .page {
-      width: min(100% - 36px, 1050px);
+      width: min(100% - 36px, 1040px);
       margin: 0 auto;
     }
 
     .hero {
       position: relative;
       overflow: hidden;
-      margin-top: 28px;
-      padding: 75px 45px 68px;
-      background: var(--sage-light);
-      border-radius: 28px;
-      text-align: center;
-    }
-
-    .hero::before,
-    .hero::after {
-      content: "✿";
-      position: absolute;
-      color: #a5b49a;
-      opacity: .55;
-      font-size: 100px;
-      line-height: 1;
+      margin-top: 30px;
+      padding: 68px 45px 62px;
+      background: var(--moss-dark);
+      color: #f7f3e8;
+      border-radius: 4px 4px 26px 4px;
+      border-bottom: 5px solid var(--rust);
     }
 
     .hero::before {
-      left: 5%;
-      top: 18px;
+      content: "❧";
+      position: absolute;
+      right: 35px;
+      top: -25px;
+      color: rgba(226,230,205,.17);
+      font-family: Georgia, serif;
+      font-size: 190px;
       transform: rotate(-22deg);
+      pointer-events: none;
     }
 
     .hero::after {
-      right: 5%;
-      bottom: 12px;
-      transform: rotate(25deg);
+      content: "✳";
+      position: absolute;
+      left: 30px;
+      bottom: 5px;
+      color: rgba(226,230,205,.17);
+      font-size: 55px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: auto;
+      text-align: center;
     }
 
     .eyebrow {
-      color: var(--sage-dark);
-      font-size: 12px;
+      color: #d0d5bd;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 3px;
+      letter-spacing: 4px;
       text-transform: uppercase;
     }
 
-    h1, h2, h3, h4 {
-      font-weight: 500;
-    }
-
-    h1, h2 {
-      font-family: "Fraunces", Georgia, serif;
+    h1, h2, h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 600;
     }
 
     h1 {
-      margin: 12px 0 4px;
-      color: var(--sage-dark);
-      font-size: clamp(44px, 7vw, 76px);
+      margin: 16px 0 0;
+      font-size: clamp(43px, 7vw, 72px);
       line-height: 1.12;
+      letter-spacing: -1.5px;
     }
 
     .hero-subtitle {
-      margin: 8px 0 18px;
-      color: #64745e;
-      font-family: "Fraunces", Georgia, serif;
-      font-size: clamp(20px, 3vw, 27px);
+      margin: 12px 0;
+      color: #d6d9c6;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 25px;
+      font-style: italic;
     }
 
     .hero-message {
       display: inline-block;
-      max-width: 520px;
-      margin: 0;
-      padding: 12px 22px;
-      border: 1px solid #cbd6c3;
-      border-radius: 30px;
-      background: rgba(255,255,255,.55);
-      font-size: 15px;
-      font-weight: 600;
+      margin: 14px 0 0;
+      padding: 11px 21px;
+      border: 1px solid rgba(237,235,216,.35);
+      background: rgba(255,255,255,.07);
+      border-radius: 3px;
+      font-size: 14px;
     }
 
-    .intro-mark {
-      margin: 24px auto 0;
-      color: var(--sage);
-      font-size: 25px;
+    .hero-flourish {
+      margin-top: 20px;
+      color: #c4cbb0;
+      font-size: 22px;
       letter-spacing: 9px;
     }
 
     main {
-      padding: 34px 0 60px;
+      padding: 30px 0 55px;
     }
 
     .section {
       position: relative;
-      margin: 25px 0;
-      padding: 38px 42px;
-      overflow: hidden;
-      background: var(--paper);
+      margin: 23px 0;
+      padding: 36px 40px;
+      background: rgba(248,245,237,.88);
       border: 1px solid var(--line);
-      border-radius: 22px;
-      box-shadow: 0 5px 20px rgba(77, 83, 62, .035);
+      border-radius: 3px 18px 3px 18px;
+      box-shadow: 0 5px 18px rgba(67,68,49,.045);
     }
 
     .section-heading {
@@ -150,81 +159,84 @@
       align-items: center;
       gap: 17px;
       margin-bottom: 23px;
+      padding-bottom: 17px;
+      border-bottom: 1px solid var(--line);
     }
 
     .letter {
       display: grid;
-      flex: 0 0 58px;
-      width: 58px;
-      height: 58px;
+      flex: 0 0 56px;
+      width: 56px;
+      height: 56px;
       place-items: center;
-      border-radius: 50%;
-      background: var(--sage-light);
-      color: var(--sage-dark);
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 32px;
+      background: var(--sage);
+      color: var(--moss-dark);
+      border-radius: 50% 50% 45% 55%;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 30px;
     }
 
     .section-heading h2 {
       margin: 0;
-      color: var(--sage-dark);
-      font-size: clamp(26px, 4vw, 34px);
+      color: var(--moss-dark);
+      font-size: clamp(25px, 4vw, 34px);
       line-height: 1.25;
     }
 
-    .section p {
+    p {
       margin: 10px 0 16px;
     }
 
     h3 {
-      margin: 28px 0 12px;
-      color: var(--sage-dark);
-      font-size: 18px;
-      font-weight: 700;
+      margin: 27px 0 12px;
+      color: var(--moss-dark);
+      font-size: 20px;
     }
 
     h4 {
-      margin: 0 0 10px;
+      margin: 0 0 9px;
+      color: var(--moss-dark);
       font-size: 15px;
       font-weight: 700;
     }
 
     ul {
-      padding-left: 23px;
       margin: 10px 0 18px;
+      padding-left: 23px;
     }
 
     li {
-      padding-left: 4px;
       margin: 7px 0;
+      padding-left: 4px;
     }
 
     li::marker {
-      color: var(--sage);
+      color: var(--moss);
     }
 
     .callout {
-      margin: 22px 0;
-      padding: 20px 24px;
-      border-left: 4px solid var(--terracotta);
-      border-radius: 5px 14px 14px 5px;
-      background: var(--terracotta-light);
+      margin: 24px 0;
+      padding: 21px 25px;
+      background: var(--rust-light);
+      border-left: 4px solid var(--rust);
+      border-radius: 2px 12px 12px 2px;
     }
 
     .callout h3 {
       margin-top: 0;
-      color: #925e49;
+      color: #88543f;
     }
 
-    .callout ul {
-      margin-bottom: 0;
+    .callout li::marker {
+      color: var(--rust);
     }
 
     .observe {
-      margin: 24px 0;
-      padding: 22px;
-      border-radius: 17px;
-      background: #f0f2e9;
+      margin: 25px 0;
+      padding: 23px;
+      background: #e9ecdf;
+      border: 1px solid #d6dbc9;
+      border-radius: 3px 15px 3px 15px;
     }
 
     .observe h3 {
@@ -235,18 +247,14 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-top: 18px;
+      margin-top: 17px;
     }
 
     .animal {
       padding: 17px 18px;
-      background: rgba(255,255,255,.75);
-      border: 1px solid #e2e7da;
-      border-radius: 13px;
-    }
-
-    .animal h4 {
-      color: var(--sage-dark);
+      background: rgba(255,253,247,.78);
+      border: 1px solid #d8dece;
+      border-radius: 3px 12px 3px 12px;
     }
 
     .animal p {
@@ -257,9 +265,9 @@
 
     .reminder {
       margin-top: 20px;
-      padding: 18px 20px;
-      border-radius: 13px;
-      background: var(--yellow);
+      padding: 17px 20px;
+      background: #e5e9e2;
+      border-left: 3px solid var(--blue);
       text-align: center;
     }
 
@@ -267,119 +275,216 @@
       margin: 0;
     }
 
+    .help-section {
+      background: #e8edeb;
+      border-color: #cbd6d5;
+    }
+
+    .help-section .letter {
+      background: #c5d5d7;
+      color: #415d67;
+    }
+
+    .help-section .section-heading h2 {
+      color: #415d67;
+    }
+
+    .help-section h3 {
+      color: #415d67;
+    }
+
+    .warning-section {
+      background: #f0e5dc;
+      border-color: #e2d1c4;
+    }
+
+    .warning-section .letter {
+      background: #ddc2ae;
+      color: #82553e;
+    }
+
+    .warning-section .section-heading h2 {
+      color: #82553e;
+    }
+
     .soft-note {
       color: var(--muted);
       font-size: 14px;
     }
 
-    .warning-section {
-      background: #f7eee7;
-      border-color: #ead9cd;
-    }
-
-    .warning-section .letter {
-      background: #f0ded2;
-      color: #96664f;
-    }
-
-    .warning-section .section-heading h2 {
-      color: #96664f;
-    }
-
-    .help-section {
-      background: #edf1e8;
-      border-color: #dce5d7;
-    }
-
-    .help-section .letter {
-      background: #dce7d6;
-    }
+    /* WHO TO CALL DIRECTORY */
 
     .directory {
-      padding: 38px 42px;
-      background: #f0ede2;
-      border: 1px solid #e5dece;
-      border-radius: 22px;
+      margin: 25px 0;
+      padding: 37px 40px;
+      background: #e6e7dc;
+      border: 1px solid #d2d3c4;
+      border-radius: 3px 18px 3px 18px;
     }
 
-    .directory h2,
-    .injury h2 {
-      margin: 0 0 12px;
-      color: var(--sage-dark);
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 32px;
+    .directory-heading {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding-bottom: 17px;
+      border-bottom: 1px solid #cdd0c1;
     }
 
-    .directory-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+    .directory-heading h2 {
+      margin: 0;
+      color: var(--moss-dark);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 34px;
+    }
+
+    .directory-heading span {
+      color: var(--rust);
+      font-size: 28px;
+    }
+
+    .directory-intro {
+      margin: 18px 0 23px;
+    }
+
+    .county-group {
       margin-top: 22px;
     }
 
-    .directory-item {
-      padding: 15px 18px;
-      border: 1px solid #e1dacb;
-      border-radius: 12px;
-      background: rgba(255,255,255,.65);
-      font-weight: 600;
-      font-size: 14px;
+    .county-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 10px;
+      color: var(--moss-dark);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 21px;
     }
+
+    .county-title::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: #cdd0c1;
+    }
+
+    .rehab-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .rehab-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 132px;
+      padding: 16px 18px;
+      background: rgba(255,253,247,.76);
+      border: 1px solid #d7d7c9;
+      border-radius: 3px 12px 3px 12px;
+    }
+
+    .rehab-card a {
+      color: var(--moss-dark);
+      font-weight: 700;
+      text-decoration-color: #9ba78c;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .rehab-card a:hover {
+      color: var(--rust);
+    }
+
+    .rehab-city {
+      margin: 2px 0 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .phone {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 8px;
+      padding: 5px 10px;
+      background: #e5ebea;
+      border-radius: 4px;
+      color: #405e68;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .phone:hover {
+      background: #d5e1e1;
+    }
+
+    .directory-note {
+      margin-top: 22px;
+      padding-top: 15px;
+      border-top: 1px solid #cdd0c1;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* INJURY SECTION */
 
     .injury {
       margin-top: 25px;
-      padding: 38px 42px;
-      border: 1px solid #ead9cd;
-      border-radius: 22px;
-      background: #f7eee7;
+      padding: 36px 40px;
+      background: #f0e5dc;
+      border: 1px solid #e2d1c4;
+      border-radius: 3px 18px 3px 18px;
     }
 
     .injury h2 {
-      color: #96664f;
+      margin: 0 0 12px;
+      color: #82553e;
+      font-size: 32px;
     }
 
     .injury li::marker {
-      color: var(--terracotta);
+      color: var(--rust);
     }
 
     footer {
-      padding: 25px 12px 50px;
-      color: var(--muted);
+      padding: 24px 10px 45px;
+      color: #777767;
       text-align: center;
       font-size: 12px;
-      line-height: 1.8;
+      line-height: 1.9;
     }
 
     footer p {
-      margin: 8px 0;
+      margin: 9px auto;
+      max-width: 850px;
     }
 
-    .footer-flower {
-      color: var(--sage);
+    .footer-flourish {
+      color: var(--moss);
+      font-family: Georgia, serif;
       font-size: 25px;
     }
 
     @media (max-width: 650px) {
       .page {
-        width: min(100% - 22px, 1050px);
+        width: min(100% - 20px, 1040px);
       }
 
       .hero {
-        margin-top: 11px;
-        padding: 60px 20px 48px;
-        border-radius: 20px;
+        margin-top: 10px;
+        padding: 55px 20px 48px;
       }
 
-      .hero::before,
-      .hero::after {
-        font-size: 58px;
+      .hero::before {
+        right: 5px;
+        font-size: 110px;
       }
 
       .section,
       .directory,
       .injury {
-        padding: 25px 21px;
-        border-radius: 17px;
+        padding: 25px 20px;
       }
 
       .section-heading {
@@ -387,19 +492,23 @@
       }
 
       .letter {
-        flex-basis: 48px;
-        width: 48px;
-        height: 48px;
-        font-size: 27px;
+        flex-basis: 46px;
+        width: 46px;
+        height: 46px;
+        font-size: 25px;
       }
 
       .animal-list,
-      .directory-list {
+      .rehab-list {
         grid-template-columns: 1fr;
       }
 
       .observe {
         padding: 16px;
+      }
+
+      .directory-heading h2 {
+        font-size: 29px;
       }
     }
 
@@ -419,6 +528,10 @@
         break-inside: avoid;
         box-shadow: none;
       }
+
+      a {
+        color: inherit;
+      }
     }
   </style>
 </head>
@@ -427,13 +540,15 @@
   <div class="page">
 
     <header class="hero">
-      <div class="eyebrow">CALM · Wildlife Response Guide</div>
-      <h1>Found a Wild Animal?</h1>
-      <p class="hero-subtitle">Keep CALM</p>
-      <p class="hero-message">
-        Wild animals that look hurt or alone are often okay.
-      </p>
-      <div class="intro-mark">✿ ❧ ✿</div>
+      <div class="hero-content">
+        <div class="eyebrow">CALM · Wildlife Response Guide</div>
+        <h1>Found a Wild Animal?</h1>
+        <p class="hero-subtitle">Keep CALM</p>
+        <p class="hero-message">
+          Wild animals that look hurt or alone are often okay.
+        </p>
+        <div class="hero-flourish">❧ ✳ ❧</div>
+      </div>
     </header>
 
     <main>
@@ -578,17 +693,109 @@
       </section>
 
       <section class="directory">
-        <h2>WHO TO CALL</h2>
-        <p><strong>Scan the QR code for phone numbers, hours, and the closest help.</strong></p>
-
-        <div class="directory-list">
-          <div class="directory-item">Ohlone Humane Society Wildlife Rehabilitation Center</div>
-          <div class="directory-item">Lindsay Wildlife Experience</div>
-          <div class="directory-item">Wildlife Center of Silicon Valley</div>
-          <div class="directory-item">California Department of Fish and Wildlife rehabilitator list</div>
-          <div class="directory-item">Animal Help Now (ahnow.org)</div>
-          <div class="directory-item">Your city's animal control</div>
+        <div class="directory-heading">
+          <span>❧</span>
+          <h2>WHO TO CALL</h2>
         </div>
+
+        <p class="directory-intro">
+          <strong>Scan the QR code for phone numbers, hours, and the closest help.</strong>
+        </p>
+
+        <div class="county-group">
+          <h3 class="county-title">Alameda County</h3>
+          <div class="rehab-list">
+            <article class="rehab-card">
+              <div>
+                <a href="https://www.ohlonehumanesociety.org/wildlife-rehabilitation/" target="_blank" rel="noopener noreferrer">Ohlone Humane Society</a>
+                <p class="rehab-city">Newark</p>
+              </div>
+              <a class="phone" href="tel:+15107979449">(510) 797-9449</a>
+            </article>
+
+            <article class="rehab-card">
+              <div>
+                <a href="https://www.yuwr.org/" target="_blank" rel="noopener noreferrer">Yggdrasil Urban Wildlife</a>
+                <p class="rehab-city">Oakland</p>
+              </div>
+              <a class="phone" href="tel:+15104219897">(510) 421-9897</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="county-group">
+          <h3 class="county-title">Contra Costa County</h3>
+          <div class="rehab-list">
+            <article class="rehab-card">
+              <div>
+                <a href="https://www.lindsaywildlife.org/" target="_blank" rel="noopener noreferrer">Lindsay Wildlife Museum</a>
+                <p class="rehab-city">Walnut Creek</p>
+              </div>
+              <a class="phone" href="tel:+19259351978">(925) 935-1978</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="county-group">
+          <h3 class="county-title">Marin County</h3>
+          <div class="rehab-list">
+            <article class="rehab-card">
+              <div>
+                <a href="https://www.discoverwildcare.org/" target="_blank" rel="noopener noreferrer">WildCare</a>
+                <p class="rehab-city">San Rafael</p>
+              </div>
+              <a class="phone" href="tel:+14154567283">(415) 456-7283</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="county-group">
+          <h3 class="county-title">San Mateo County</h3>
+          <div class="rehab-list">
+            <article class="rehab-card">
+              <div>
+                <a href="https://www.phs-spca.org/" target="_blank" rel="noopener noreferrer">Peninsula Humane Society</a>
+                <p class="rehab-city">San Mateo</p>
+              </div>
+              <a class="phone" href="tel:+16503407022">(650) 340-7022</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="county-group">
+          <h3 class="county-title">Santa Clara County</h3>
+          <div class="rehab-list">
+            <article class="rehab-card">
+              <div>
+                <a href="https://www.werc-ca.org/" target="_blank" rel="noopener noreferrer">Wildlife Education and Rehabilitation Center</a>
+                <p class="rehab-city">Morgan Hill</p>
+              </div>
+              <a class="phone" href="tel:+14087799372">(408) 779-9372</a>
+            </article>
+
+            <article class="rehab-card">
+              <div>
+                <a href="https://www.wcsv.org/" target="_blank" rel="noopener noreferrer">Wildlife Center of Silicon Valley</a>
+                <p class="rehab-city">San Jose</p>
+              </div>
+              <a class="phone" href="tel:+14089299453">(408) 929-9453</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="county-group">
+          <h3 class="county-title">Santa Cruz County</h3>
+          <div class="rehab-list">
+            <article class="rehab-card">
+              <div>
+                <a href="https://www.nativeanimalrescue.org/" target="_blank" rel="noopener noreferrer">Native Animal Rescue</a>
+                <p class="rehab-city">Santa Cruz</p>
+              </div>
+              <a class="phone" href="tel:+18314620726">(831) 462-0726</a>
+            </article>
+          </div>
+        </div>
+
       </section>
 
       <section class="injury">
@@ -608,7 +815,7 @@
     </main>
 
     <footer>
-      <div class="footer-flower">❧ ✿ ❧</div>
+      <div class="footer-flourish">❧ ✳ ❧</div>
 
       <p>
         <em>Reviewed by [VETERINARIAN, CREDENTIALS], [WILDLIFE REHABILITATOR WHO, CREDENTIALS]. Art by [artist]. Sources: Ohlone Humane Society, Lindsay Wildlife Experience, Wildlife Center of Silicon Valley, Oakland Zoo, San Diego Humane Society, CDC, CDFW [add Humane World once read]. Information current as of December 2026. Scan for the latest updates.</em>
