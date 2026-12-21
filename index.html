@@ -2,659 +2,579 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CALM helps people make informed, responsible decisions when encountering wild animals.">
-  <title>CALM | Responsible Wildlife Response</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --forest: #243f35;
-      --deep: #172e27;
-      --sage: #a8b5a0;
-      --ivory: #f5f1e8;
-      --paper: #e9e2d5;
-      --brown: #806b55;
-      --ink: #26332c;
-      --muted: #68736a;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--ivory);
-      color: var(--ink);
-      font-family: "DM Sans", sans-serif;
-      line-height: 1.7;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .topline {
-      background: var(--deep);
-      color: #e8e7dc;
-      text-align: center;
-      padding: 9px 20px;
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    header {
-      min-height: 82px;
-      padding: 0 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #dcd7ca;
-    }
-
-    .brand {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 34px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      color: var(--forest);
-    }
-
-    .brand small {
-      display: block;
-      font-family: "DM Sans", sans-serif;
-      font-size: 8px;
-      letter-spacing: 2.2px;
-      font-weight: 500;
-      margin-top: -8px;
-    }
-
-    nav {
-      display: flex;
-      gap: 30px;
-      align-items: center;
-      font-size: 11px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    nav a:hover { color: var(--brown); }
-
-    .nav-cta {
-      border: 1px solid var(--forest);
-      padding: 10px 16px;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      min-height: 590px;
-      background: var(--paper);
-    }
-
-    .hero-copy {
-      padding: 90px 9% 80px 14%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .eyebrow {
-      color: var(--brown);
-      font-size: 10px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 23px;
-    }
-
-    h1, h2, h3 {
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 500;
-      line-height: 1.08;
-    }
-
-    h1 {
-      color: var(--deep);
-      font-size: clamp(54px, 6vw, 83px);
-      max-width: 600px;
-    }
-
-    h1 em {
-      color: var(--brown);
-      font-weight: 400;
-    }
-
-    .hero-copy > p {
-      color: #59645b;
-      font-size: 14px;
-      max-width: 420px;
-      margin: 25px 0 32px;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 14px 20px;
-      font-size: 10px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      font-weight: 700;
-      transition: .2s;
-    }
-
-    .button-primary {
-      background: var(--forest);
-      color: white;
-    }
-
-    .button-primary:hover { background: var(--deep); }
-
-    .button-outline {
-      border: 1px solid var(--forest);
-      color: var(--forest);
-    }
-
-    .button-outline:hover { background: #e0dacd; }
-
-    .hero-image {
-      min-height: 590px;
-      background:
-        linear-gradient(0deg, rgba(15,35,27,.18), transparent 55%),
-        url("https://images.unsplash.com/photo-1719336293415-27d07539eda2?auto=format&fit=crop&w=1400&q=85")
-        center 45% / cover;
-    }
-
-    .intro {
-      padding: 100px 12%;
-      display: grid;
-      grid-template-columns: 1fr 1.4fr;
-      gap: 80px;
-      align-items: start;
-    }
-
-    .section-label {
-      font-size: 10px;
-      color: var(--brown);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-weight: 700;
-    }
-
-    .intro h2 {
-      font-size: clamp(38px, 4vw, 55px);
-      color: var(--forest);
-      margin-top: 15px;
-    }
-
-    .intro-text {
-      padding-top: 8px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .intro-text p + p { margin-top: 17px; }
-
-    .method {
-      background: var(--forest);
-      color: var(--ivory);
-      padding: 90px 9%;
-    }
-
-    .method-heading {
-      display: flex;
-      justify-content: space-between;
-      gap: 30px;
-      align-items: end;
-      margin-bottom: 48px;
-    }
-
-    .method-heading h2 {
-      font-size: clamp(42px, 5vw, 62px);
-      margin-top: 12px;
-    }
-
-    .method-heading p {
-      max-width: 310px;
-      font-size: 12px;
-      color: #c4cec1;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid #708477;
-    }
-
-    .step {
-      padding: 30px 23px 10px 0;
-      border-right: 1px solid #708477;
-      margin-right: 23px;
-    }
-
-    .step:last-child {
-      border: 0;
-      margin: 0;
-    }
-
-    .step-letter {
-      font-family: "Cormorant Garamond", serif;
-      color: var(--sage);
-      font-size: 58px;
-      line-height: 1;
-    }
-
-    .step h3 {
-      font-size: 27px;
-      margin: 14px 0 10px;
-    }
-
-    .step p {
-      color: #c4cec1;
-      font-size: 12px;
-    }
-
-    .guide {
-      padding: 100px 9%;
-    }
-
-    .guide-heading {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .guide-heading h2 {
-      font-size: 53px;
-      color: var(--forest);
-      margin: 12px 0;
-    }
-
-    .guide-heading p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .guide-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .guide-card {
-      border: 1px solid #dcd7ca;
-      background: #f8f5ee;
-      padding: 30px;
-      min-height: 205px;
-      transition: .2s;
-    }
-
-    .guide-card:hover {
-      border-color: var(--brown);
-      transform: translateY(-3px);
-    }
-
-    .guide-card .number {
-      color: var(--brown);
-      font-size: 10px;
-      letter-spacing: 2px;
-    }
-
-    .guide-card h3 {
-      font-size: 30px;
-      color: var(--forest);
-      margin: 20px 0 9px;
-    }
-
-    .guide-card p {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .help {
-      background: #e8e2d6;
-      padding: 85px 12%;
-      text-align: center;
-    }
-
-    .help h2 {
-      font-size: 48px;
-      color: var(--forest);
-      margin: 13px 0;
-    }
-
-    .help p {
-      max-width: 540px;
-      margin: 0 auto 25px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    footer {
-      background: var(--deep);
-      color: #e8e7dc;
-      padding: 45px 9%;
-    }
-
-    .footer-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 30px;
-      align-items: start;
-    }
-
-    footer .brand { color: var(--ivory); }
-
-    footer p {
-      max-width: 350px;
-      color: #b9c2b7;
-      font-size: 11px;
-      margin-top: 13px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 22px;
-      flex-wrap: wrap;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .copyright {
-      border-top: 1px solid #46584e;
-      margin-top: 35px;
-      padding-top: 18px;
-      color: #aeb8ad;
-      font-size: 10px;
-    }
-
-    @media (max-width: 800px) {
-      header {
-        padding: 15px 6%;
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 17px;
-      }
-
-      nav {
-        gap: 15px;
-        flex-wrap: wrap;
-        font-size: 9px;
-      }
-
-      .hero { grid-template-columns: 1fr; }
-
-      .hero-copy { padding: 75px 8%; }
-
-      .hero-image { min-height: 350px; }
-
-      .intro {
-        grid-template-columns: 1fr;
-        gap: 25px;
-        padding: 70px 8%;
-      }
-
-      .method { padding: 70px 8%; }
-
-      .method-heading {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .steps { grid-template-columns: 1fr 1fr; }
-
-      .step {
-        padding: 25px 15px 25px 0;
-        margin: 0 15px 0 0;
-        border-bottom: 1px solid #708477;
-      }
-
-      .guide { padding: 70px 7%; }
-
-      .guide-grid { grid-template-columns: 1fr 1fr; }
-
-      .footer-top { flex-direction: column; }
-    }
-
-    @media (max-width: 480px) {
-      .guide-grid { grid-template-columns: 1fr; }
-      .steps { grid-template-columns: 1fr 1fr; }
-      .step h3 { font-size: 23px; }
-      .help { padding: 65px 8%; }
-      .help h2 { font-size: 40px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CALM | Found a Wild Animal?</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --forest: #263f34;
+  --deep: #192e26;
+  --sage: #a8b5a0;
+  --ivory: #f5f1e8;
+  --paper: #ebe5d8;
+  --brown: #806b55;
+  --line: #d3cabb;
+  --red: #9e5148;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--deep);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 55px;
+}
+
+header {
+  background: var(--forest);
+  color: var(--ivory);
+  padding: 85px 0 75px;
+  border-bottom: 7px solid var(--sage);
+}
+
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 55px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #63766a;
+  padding-bottom: 20px;
+  margin-bottom: 55px;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  letter-spacing: 5px;
+  font-weight: 700;
+}
+
+.header-note {
+  color: var(--sage);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(48px, 8vw, 88px);
+  margin: 0;
+  max-width: 850px;
+}
+
+.tagline {
+  color: var(--sage);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  margin: 8px 0 22px;
+}
+
+.intro {
+  font-size: 17px;
+  max-width: 600px;
+  color: #e2e5dc;
+  margin: 0;
+}
+
+main {
+  padding: 65px 0 90px;
+}
+
+.section {
+  padding: 55px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.letter {
+  width: 62px;
+  height: 62px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--forest);
+  color: var(--ivory);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+}
+
+h2 {
+  font-size: 43px;
+  color: var(--forest);
+  margin: 0;
+}
+
+h3 {
+  color: var(--forest);
+  font-size: 29px;
+  margin: 35px 0 15px;
+}
+
+p {
+  margin: 10px 0;
+}
+
+ul {
+  padding-left: 23px;
+  margin: 12px 0 22px;
+}
+
+li {
+  padding-left: 5px;
+  margin: 7px 0;
+}
+
+.call-now {
+  background: #eee5d9;
+  border-left: 4px solid var(--red);
+  padding: 25px 30px;
+  margin: 30px 0;
+}
+
+.call-now h3 {
+  color: var(--red);
+  margin-top: 0;
+}
+
+.observe {
+  margin-top: 35px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+th {
+  background: var(--forest);
+  color: var(--ivory);
+  text-align: left;
+  font-weight: 600;
+  padding: 15px;
+}
+
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 17px 15px;
+  vertical-align: top;
+}
+
+td:first-child {
+  width: 34%;
+  color: var(--forest);
+}
+
+tr:nth-child(even) {
+  background: #eee9df;
+}
+
+.reminder {
+  background: var(--paper);
+  padding: 22px 27px;
+  margin-top: 28px;
+  border-left: 3px solid var(--brown);
+}
+
+.info-box {
+  background: var(--paper);
+  padding: 27px 30px;
+  margin: 25px 0;
+}
+
+.info-box h3 {
+  margin-top: 0;
+}
+
+.subtle {
+  color: var(--brown);
+}
+
+.directory {
+  background: var(--forest);
+  color: var(--ivory);
+  padding: 55px 0;
+}
+
+.directory h2 {
+  color: var(--ivory);
+}
+
+.directory .section {
+  border-color: #63766a;
+}
+
+.directory p {
+  color: #e2e5dc;
+}
+
+.directory ul {
+  columns: 2;
+  column-gap: 55px;
+}
+
+.directory li {
+  break-inside: avoid;
+  margin-bottom: 13px;
+}
+
+.injury {
+  background: #eee5d9;
+  padding: 55px 0;
+}
+
+.injury h2 {
+  color: var(--forest);
+}
+
+.review {
+  padding: 45px 0;
+  font-size: 12px;
+  color: #766b5d;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+footer {
+  background: var(--deep);
+  color: var(--sage);
+  padding: 25px 0;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 700px) {
+  .page, .header-inner {
+    padding-left: 23px;
+    padding-right: 23px;
+  }
+
+  header {
+    padding: 55px 0;
+  }
+
+  .header-top {
+    margin-bottom: 40px;
+  }
+
+  .header-note {
+    font-size: 9px;
+  }
+
+  .tagline {
+    font-size: 32px;
+  }
+
+  h2 {
+    font-size: 34px;
+  }
+
+  .section {
+    padding: 40px 0;
+  }
+
+  .section-heading {
+    gap: 15px;
+  }
+
+  .letter {
+    width: 52px;
+    height: 52px;
+    font-size: 30px;
+  }
+
+  table, tbody, tr, td {
+    display: block;
+    width: 100%;
+  }
+
+  thead {
+    display: none;
+  }
+
+  td:first-child {
+    width: 100%;
+    font-weight: 700;
+    padding-bottom: 5px;
+    border-bottom: 0;
+  }
+
+  td:last-child {
+    padding-top: 5px;
+  }
+
+  .directory ul {
+    columns: 1;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .page, .header-inner {
+    max-width: none;
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  header, .directory, footer {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <div class="topline">
-    A public education initiative for responsible wildlife response
-  </div>
-
-  <header>
-    <a class="brand" href="#home">
-      CALM
-      <small>WILDLIFE RESPONSE & EDUCATION</small>
-    </a>
-
-<nav>
-  <a href="index.html" class="logo">CALM</a>
-
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="guide.html">Response Guide</a>
-    <a href="help.html">Find Help</a>
-    <a href="about.html">About CALM</a>
-  </div>
-</nav>
-
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow">Knowledge before intervention</div>
-
-        <h1>Found a Wild Animal? <em>Keep CALM.</em></h1>
-
-        <p>
-          Not every wild animal needs rescuing. Learn when to observe,
-          when to seek help, and how to respond responsibly.
-        </p>
-
-        <div class="actions">
-          <a class="button button-primary" href="#method">
-            I Found a Wild Animal
-          </a>
-          <a class="button button-outline" href="#guide">
-            Explore the Animal Guide
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-image" role="img"
-        aria-label="Wild deer standing in a natural woodland landscape">
-      </div>
-    </section>
-
-    <section class="intro" id="about">
-      <div>
-        <div class="section-label">Why CALM exists</div>
-        <h2>Sometimes, the best way to help is to leave wildlife alone.</h2>
-      </div>
-
-      <div class="intro-text">
-        <p>
-          Finding a wild animal that appears injured, abandoned, or out
-          of place can be concerning. It can also be difficult to know
-          whether intervention is actually necessary.
-        </p>
-        <p>
-          Many young animals spend time away from their parents as part
-          of normal development. Others may appear vulnerable while
-          simply behaving naturally.
-        </p>
-        <p>
-          CALM makes responsible wildlife response information easier
-          to understand and access, helping people make informed
-          decisions while reducing unnecessary human interference.
-        </p>
-      </div>
-    </section>
-
-    <section class="method" id="method">
-      <div class="method-heading">
-        <div>
-          <div class="section-label" style="color:#bdc8b5">
-            A simple approach
-          </div>
-          <h2>The CALM Method</h2>
-        </div>
-        <p>
-          Four guiding steps to help you respond thoughtfully when
-          encountering wildlife.
-        </p>
-      </div>
-
-      <div class="steps">
-        <article class="step">
-          <div class="step-letter">C</div>
-          <h3>Check</h3>
-          <p>
-            Observe from a safe distance. Look for signs of injury,
-            immediate danger, and normal animal behavior.
-          </p>
-        </article>
-
-        <article class="step">
-          <div class="step-letter">A</div>
-          <h3>Ask</h3>
-          <p>
-            Contact a qualified wildlife rehabilitator or appropriate
-            authority before attempting to intervene.
-          </p>
-        </article>
-
-        <article class="step">
-          <div class="step-letter">L</div>
-          <h3>Listen</h3>
-          <p>
-            Follow professional instructions. Different species and
-            situations require different responses.
-          </p>
-        </article>
-
-        <article class="step">
-          <div class="step-letter">M</div>
-          <h3>Move</h3>
-          <p>
-            Only proceed with handling or transport when instructed
-            by a qualified professional.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="guide" id="guide">
-      <div class="guide-heading">
-        <div class="section-label">Learn before intervening</div>
-        <h2>Explore the Animal Guide</h2>
-        <p>
-          Understand common wildlife encounters and when professional
-          assistance may be needed.
-        </p>
-      </div>
-
-      <div class="guide-grid">
-        <a class="guide-card" href="#help">
-          <div class="number">01 / BIRDS</div>
-          <h3>Young Birds</h3>
-          <p>Understanding the difference between nestlings and fledglings.</p>
-        </a>
-
-        <a class="guide-card" href="#help">
-          <div class="number">02 / MAMMALS</div>
-          <h3>Deer & Fawns</h3>
-          <p>Understanding why young deer may be found alone.</p>
-        </a>
-
-        <a class="guide-card" href="#help">
-          <div class="number">03 / MAMMALS</div>
-          <h3>Squirrels</h3>
-          <p>Recognizing common situations involving young squirrels.</p>
-        </a>
-
-        <a class="guide-card" href="#help">
-          <div class="number">04 / MAMMALS</div>
-          <h3>Opossums</h3>
-          <p>Learning about normal opossum behavior and development.</p>
-        </a>
-
-        <a class="guide-card" href="#help">
-          <div class="number">05 / BIRDS</div>
-          <h3>Ducklings</h3>
-          <p>Understanding duckling behavior and family groups.</p>
-        </a>
-
-        <a class="guide-card" href="#help">
-          <div class="number">06 / RESOURCES</div>
-          <h3>More Wildlife</h3>
-          <p>Explore additional species-specific educational resources.</p>
-        </a>
-      </div>
-    </section>
-
-    <section class="help" id="help">
-      <div class="section-label">Professional assistance matters</div>
-      <h2>Not sure what to do?</h2>
-      <p>
-        Do not attempt to catch, feed, or treat a wild animal based
-        on guesswork. Contact a qualified wildlife rehabilitator
-        or appropriate local authority for guidance.
-      </p>
-      <a class="button button-primary" href="#about">
-        Learn About CALM
-      </a>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-top">
-      <div>
-        <div class="brand">CALM</div>
-        <p>
-          Making responsible wildlife response knowledge accessible
-          to everyone.
-        </p>
-      </div>
-
-      <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#method">The Method</a>
-        <a href="#guide">Animal Guide</a>
-        <a href="#help">Find Help</a>
-      </div>
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="logo">CALM</div>
+      <div class="header-note">Check · Ask · Listen · Move</div>
     </div>
 
-    <div class="copyright">
-      © 2026 CALM Wildlife Response & Education. Educational resource.
-      Professional review and verified local contact information
-      will be added before public distribution.
+    <h1>Found a Wild Animal?</h1>
+    <div class="tagline">Keep CALM</div>
+    <p class="intro"><strong>Wild animals that look hurt or alone are often okay.</strong></p>
+  </div>
+</header>
+
+<main>
+<div class="page">
+
+  <section class="section">
+    <div class="section-heading">
+      <div class="letter">C</div>
+      <h2>CHECK from afar</h2>
     </div>
-  </footer>
+
+    <ul>
+      <li>Watch for cars, people, and pets. Keep dogs and cats away.</li>
+      <li>Stay out of reach. Even baby animals bite and scratch.</li>
+      <li>Ask: is it hurt, or just alone?</li>
+    </ul>
+
+    <div class="call-now">
+      <h3>CALL NOW if...</h3>
+      <ul>
+        <li>Something hit it, it is bleeding, or a leg or wing looks broken</li>
+        <li>A cat or dog got to it</li>
+        <li>Its parent is dead nearby</li>
+        <li>It is in danger (on a road)</li>
+        <li>It is shaking, lost, or confused</li>
+        <li>A baby is crying or walking around for a long time</li>
+        <li>A baby bird cannot flap or move away from you</li>
+        <li>A baby animal is too young to be out of its nest</li>
+        <li>A baby squirrel is alone. Look for its nest and other babies first.</li>
+        <li>An opossum measuring around a dollar in length from the tip of its nose to the base of its tail is alone</li>
+      </ul>
+    </div>
+
+    <div class="observe">
+      <h3>OBSERVE FIRST. These are often okay:</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Animal</th>
+            <th>What to do</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Bird with feathers, hopping on the ground</strong></td>
+            <td>Leave it. Its parents are close and feed it. If it is in danger, move it to a bush nearby.</td>
+          </tr>
+          <tr>
+            <td><strong>Bird with few or no feathers</strong></td>
+            <td>Gently put it back in its nest. If the nest fell, tie it up in a tree nearby. Your smell will not make the parents leave it.</td>
+          </tr>
+          <tr>
+            <td><strong>Ducklings</strong></td>
+            <td>They can feed themselves. Their mom may leave for hours. Do not pick them up unless they are hurt or in danger.</td>
+          </tr>
+          <tr>
+            <td><strong>Opossum</strong></td>
+            <td>It may play dead for up to an hour. Leave it and keep pets away. Check back later.</td>
+          </tr>
+          <tr>
+            <td><strong>Fawn (baby deer)</strong></td>
+            <td>If it is lying still and alone, its mom is likely close. Stay back, stay out of sight, and keep dogs away. Do not touch or feed it.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="reminder">
+      **CALL NOW if** it is hurt, in danger, its parent never comes back, or **you are not sure.**
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div class="letter">A</div>
+      <h2>ASK for help</h2>
+    </div>
+
+    <p><strong>Call before you catch, touch, feed, or give water.</strong></p>
+
+    <p>Call a wildlife rehabilitator or your city's animal control. These authorities know what to do. <strong>Wait for them to instruct you.</strong> Do not drop the animal off unless they tell you to.</p>
+
+    <ul>
+      <li>They are not on call 24/7. Leave a message and be patient.</li>
+      <li>Many only take certain animals.</li>
+      <li>Most cannot meet you to collect it. Prepare to bring the animal to them.</li>
+    </ul>
+
+    <div class="info-box">
+      <h3>Have this information ready to share:</h3>
+      <ul>
+        <li>What kind of animal it is, and how big</li>
+        <li><strong>What happened</strong> (hit by a car, a cat or dog got it, fell from a tree, hit a window, or you do not know)</li>
+        <li><strong>What you see</strong> (bleeding, cannot move, breathing hard, acting strange)</li>
+        <li>Where and when you found it</li>
+        <li>If a pet or person touched it</li>
+        <li>What you have done so far</li>
+      </ul>
+    </div>
+
+    <p><em>It may be helpful to write this down before you call.</em></p>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div class="letter">L</div>
+      <h2>LISTEN to how to collect it</h2>
+    </div>
+
+    <p><strong>Every animal is different.</strong> You may need to use different tools or techniques depending on the situation and the animal you are dealing with. <strong>Do not try to catch it before they answer.</strong></p>
+
+    <div class="info-box">
+      <h3>Do not try to collect the following:</h3>
+      <ul>
+        <li>Bats</li>
+        <li>Raccoons</li>
+        <li>Skunks</li>
+        <li>Foxes</li>
+        <li>Coyotes</li>
+        <li>Hawks</li>
+        <li>Owls</li>
+        <li>Fully grown deer</li>
+        <li>Snakes</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div class="letter">M</div>
+      <h2>MOVE it as told</h2>
+    </div>
+
+    <p><strong>Go where and when the authorities tell you.</strong> Keep the journey <strong>calm. Avoid any unnecessary handling and stimulation.</strong></p>
+  </section>
+
+  <section class="section">
+    <h2>DO NOT…</h2>
+
+    <ul>
+      <li>Do not give the animal food or water.</li>
+      <li>Do not attempt to keep it as a pet or rehabilitate it yourself.</li>
+      <li>Do not handle an adult wild animal without authorization from the appropriate authorities.</li>
+    </ul>
+  </section>
+
+</div>
+
+<section class="directory">
+  <div class="page">
+    <div class="section">
+      <h2>WHO TO CALL</h2>
+
+      <p><strong>Scan the QR code for phone numbers, hours, and the closest help.</strong></p>
+
+      <ul>
+        <li>Ohlone Humane Society Wildlife Rehabilitation Center</li>
+        <li>Lindsay Wildlife Experience</li>
+        <li>Wildlife Center of Silicon Valley</li>
+        <li>California Department of Fish and Wildlife rehabilitator list</li>
+        <li>Animal Help Now (ahnow.org)</li>
+        <li>Your city's animal control</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="injury">
+  <div class="page">
+    <h2>IF YOU GET HURT</h2>
+
+    <p><strong>Stop what you are doing.</strong></p>
+
+    <ul>
+      <li><strong>Bitten or scratched?</strong> Wash it with soap and water right away. Then get medical advice.</li>
+      <li><strong>A bat touched you, or any wild animal bit you?</strong> Also call animal control or your county health department.</li>
+      <li><strong>Bleeding a lot or a deep cut?</strong> Call 911.</li>
+    </ul>
+
+    <p>Make sure to <strong>tell the doctor that the animal was wild.</strong></p>
+  </div>
+</section>
+
+<div class="page">
+  <div class="review">
+    <p>Reviewed by [VETERINARIAN, CREDENTIALS], [WILDLIFE REHABILITATOR WHO, CREDENTIALS]. Art by [artist]. Sources: Ohlone Humane Society, Lindsay Wildlife Experience, Wildlife Center of Silicon Valley, Oakland Zoo, San Diego Humane Society, CDC, CDFW [add Humane World once read]. Information current as of December 2026. Scan for the latest updates.</p>
+
+    <p>APP based on location</p>
+
+    <p>QR code downloadable pdf so offline access</p>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="page">CALM · Check, Ask, Listen, Move</div>
+</footer>
 
 </body>
 </html>
