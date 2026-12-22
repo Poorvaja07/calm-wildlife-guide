@@ -1,567 +1,311 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Found a Wild Animal? | Keep CALM</title>
-
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap');
 :root {
-  --ink: #293c37;
-  --green: #496b5b;
-  --sage: #dfe9df;
-  --pale: #f2f5ef;
-  --cream: #faf9f4;
-  --paper: #fffefa;
-  --rust: #a65e47;
-  --blue: #e4edf0;
-  --line: #d9ded5;
-  --muted: #68746c;
+ --ink:#263b32; --olive:#53694e; --moss:#7c8a69; --paper:#f7f5ed;
+ --white:#fffefa; --line:#d8d9cb; --rust:#a45d45; --pale:#e8ecdf;
+ --blue:#e8eeeb; --muted:#68766d;
 }
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 "DM Sans",sans-serif}
+a{color:var(--olive);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--rust)}
+.page{max-width:1180px;margin:auto;padding:0 34px}
+.topline{height:8px;background:var(--olive)}
+header{padding:72px 0 54px;border-bottom:1px solid var(--line);position:relative}
+.kicker{font-size:.72rem;letter-spacing:.19em;text-transform:uppercase;color:var(--olive);font-weight:700}
+h1,h2,h3,h4{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;line-height:1.22}
+h1{font-size:clamp(2.8rem,7.2vw,6.4rem);letter-spacing:-.055em;max-width:850px;margin:18px 0 20px}
+header h4{font:700 .95rem "DM Sans",sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--olive);margin:0}
+header p{max-width:650px;font:1.18rem/1.6 "Libre Baskerville",Georgia,serif;color:#58675c;margin:26px 0 0}
+.download{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:13px 20px;background:var(--olive);color:#fffefa;border:1px solid var(--olive);text-decoration:none;font-weight:700;font-size:.88rem;letter-spacing:.02em;transition:.2s}
+.download:hover{background:var(--ink);color:white}
+.download svg{width:17px;height:17px}
+section{padding:62px 0;border-bottom:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:start;margin-bottom:28px}
+.letter{font:italic clamp(4rem,8vw,7rem)/.9 "Libre Baskerville",Georgia,serif;color:var(--rust);border-right:1px solid var(--line);padding-right:18px}
+h2{font-size:clamp(1.8rem,4vw,3rem);margin:0;max-width:780px}
+.content{max-width:900px;margin-left:130px}
+p{margin:0 0 16px}
+ul{padding-left:22px;margin:12px 0 24px}
+li{padding-left:5px;margin:7px 0}
+strong{font-weight:700}
+h3{font-size:1.35rem;margin:32px 0 14px;color:var(--olive)}
+.panel{padding:24px 28px;margin:26px 0;background:var(--pale);border-left:3px solid var(--olive)}
+.panel.alert{background:#f1e7df;border-left-color:var(--rust)}
+.panel.blue{background:var(--blue);border-left-color:#80958c}
+.panel h3{margin:0 0 10px}
+.panel p:last-child,.panel ul:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;margin:22px 0 26px;font-size:.91rem}
+th{background:#e5e9dc;color:var(--ink);font-weight:700;text-align:left}
+th,td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:rgba(232,236,223,.38)}
+.directory-wrap{overflow-x:auto;margin-top:30px;border-top:2px solid var(--olive)}
+.directory{min-width:920px;font-size:.82rem}
+.directory th{position:sticky;top:0;background:#e5e9dc}
+.directory td,.directory th{padding:10px 9px}
+.directory td:nth-child(4){white-space:nowrap}
+.directory td:nth-child(5),.directory td:nth-child(6),.directory td:nth-child(7){text-align:center}
+.source-note{font-size:.9rem;color:var(--muted);margin:22px 0 0}
+.sources{padding:54px 0 70px}
+.sources h2{font-size:2rem;margin-bottom:22px}
+.sources ol{padding-left:23px}
+.sources li{margin:12px 0;font-size:.92rem}
+footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);font-size:.83rem}
+sup{font:600 .65em "DM Sans",sans-serif;color:var(--rust);vertical-align:super}
+@media(max-width:700px){
+ .page{padding:0 20px}header{padding:54px 0 42px}.section-head{grid-template-columns:65px minmax(0,1fr);gap:14px}
+ .letter{font-size:4rem;padding-right:10px}.content{margin-left:0}section{padding:45px 0}
+ table:not(.directory){font-size:.82rem}th,td{padding:9px 8px}
 }
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--ink);
-  font-family: "DM Sans", sans-serif;
-  font-size: 16px;
-  line-height: 1.7;
-}
-
-main {
-  width: min(1120px, calc(100% - 40px));
-  margin: 0 auto;
-}
-
-h1, h2, h3, h4, p {
-  margin-top: 0;
-}
-
-h1, h2, h3, h4 {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-weight: 400;
-  line-height: 1.15;
-}
-
-h1 {
-  font-size: clamp(3.2rem, 8vw, 6.5rem);
-  letter-spacing: -0.045em;
-  max-width: 800px;
-  margin-bottom: 12px;
-}
-
-h2 {
-  font-size: clamp(2rem, 4vw, 3.1rem);
-  margin-bottom: 26px;
-}
-
-h3 {
-  font-size: 1.65rem;
-  margin-bottom: 14px;
-}
-
-h4 {
-  font-size: 1.3rem;
-  margin-bottom: 12px;
-}
-
-p {
-  margin-bottom: 16px;
-}
-
-ul {
-  padding-left: 22px;
-  margin: 12px 0 22px;
-}
-
-li {
-  padding-left: 5px;
-  margin: 7px 0;
-}
-
-strong {
-  font-weight: 700;
-}
-
-.hero {
-  padding: clamp(70px, 12vw, 140px) 0 75px;
-  border-bottom: 1px solid var(--line);
-  position: relative;
-}
-
-.hero::after {
-  content: "";
-  display: block;
-  width: 110px;
-  height: 5px;
-  background: var(--rust);
-  margin-top: 38px;
-}
-
-.hero h4 {
-  color: var(--green);
-  font-family: "DM Sans", sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  margin: 0;
-}
-
-.intro {
-  max-width: 650px;
-  font-size: 1.2rem;
-  color: var(--muted);
-  margin-top: 25px;
-}
-
-section {
-  padding: clamp(48px, 7vw, 85px) 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.section-heading {
-  display: flex;
-  align-items: baseline;
-  gap: 17px;
-  margin-bottom: 28px;
-}
-
-.section-letter {
-  font-family: "DM Serif Display", Georgia, serif;
-  font-size: clamp(4rem, 8vw, 6.5rem);
-  line-height: 0.9;
-  color: var(--rust);
-  opacity: 0.9;
-}
-
-.section-heading h2 {
-  margin: 0;
-}
-
-.content {
-  max-width: 850px;
-  margin-left: auto;
-}
-
-.callout {
-  background: var(--sage);
-  padding: 24px 28px;
-  border-left: 5px solid var(--green);
-  margin: 28px 0;
-}
-
-.callout.warning {
-  background: #f3e9e2;
-  border-left-color: var(--rust);
-}
-
-.callout.blue {
-  background: var(--blue);
-  border-left-color: #6d8993;
-}
-
-.callout p:last-child {
-  margin-bottom: 0;
-}
-
-.subsection {
-  margin-top: 38px;
-}
-
-.subsection h3 {
-  color: var(--green);
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 22px 0;
-  font-size: 0.96rem;
-}
-
-th {
-  text-align: left;
-  font-weight: 700;
-  color: var(--green);
-  background: var(--sage);
-}
-
-th, td {
-  padding: 15px 16px;
-  border-bottom: 1px solid var(--line);
-  vertical-align: top;
-}
-
-tr:nth-child(even) td {
-  background: rgba(223, 233, 223, 0.28);
-}
-
-.directory {
-  margin-top: 30px;
-  border-top: 2px solid var(--green);
-}
-
-.directory th {
-  background: transparent;
-  border-bottom: 2px solid var(--green);
-}
-
-.directory td {
-  background: transparent;
-}
-
-.directory a {
-  color: var(--green);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-.directory a:hover {
-  color: var(--rust);
-}
-
-.phone {
-  white-space: nowrap;
-  font-weight: 600;
-}
-
-.note {
-  color: var(--muted);
-  font-style: italic;
-}
-
-.end-section {
-  padding-bottom: 100px;
-}
-
-.review {
-  border-top: 1px solid var(--line);
-  padding: 28px 0 50px;
-  color: var(--muted);
-  font-size: 0.88rem;
-}
-
-@media (max-width: 700px) {
-  main {
-    width: min(100% - 32px, 600px);
-  }
-
-  .hero {
-    padding-top: 75px;
-  }
-
-  .content {
-    margin-left: 0;
-  }
-
-  .section-heading {
-    gap: 12px;
-  }
-
-  .section-letter {
-    font-size: 4.5rem;
-  }
-
-  table {
-    font-size: 0.88rem;
-  }
-
-  th, td {
-    padding: 11px 9px;
-  }
-
-  .directory {
-    display: block;
-    overflow-x: auto;
-  }
+@media print{
+ @page{size:letter;margin:0.55in}
+ body{background:white;color:#1f3029;font-size:10pt}
+ .page{max-width:none;padding:0}.topline{display:none}
+ .download{display:none}header{padding:20px 0}h1{font-size:34pt}
+ section{padding:22px 0;break-inside:auto}.section-head{grid-template-columns:55px 1fr;gap:12px}
+ .letter{font-size:40pt}.content{margin-left:67px}
+ .directory-wrap{overflow:visible}.directory{min-width:0;font-size:6.2pt}
+ .directory th,.directory td{padding:4px 3px}
+ a{color:inherit;text-decoration:none}
+ .sources{padding:20px 0}.panel{break-inside:avoid}
 }
 </style>
 </head>
-
 <body>
-<main>
-
-<header class="hero">
-  <h1>Found a Wild Animal?</h1>
-  <h4>Keep CALM</h4>
-  <p class="intro"><strong>Wild animals that look hurt or alone are often okay.</strong></p>
+<div class="topline"></div>
+<main class="page">
+<header>
+ <h1>Found a Wild Animal?</h1>
+ <h4>Keep CALM</h4>
+ <p><strong>Wild animals that look hurt or alone are often okay.</strong></p>
+ <a class="download" href="wildlife-guide.pdf" download>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v3h16v-3"/></svg>
+  Download here
+ </a>
 </header>
 
 <section>
-  <div class="section-heading">
-    <span class="section-letter">C</span>
-    <h2>CHECK from afar</h2>
-  </div>
-
-  <div class="content">
-    <ul>
-      <li>Watch for cars, people, and pets. Keep dogs and cats away.</li>
-      <li>Stay out of reach. Even baby animals bite and scratch.</li>
-      <li>Ask: is it hurt, or just alone?</li>
-    </ul>
-
-    <div class="callout warning">
-      <h3>CALL NOW if...</h3>
-      <ul>
-        <li>Something hit it, it is bleeding, or a leg or wing looks broken</li>
-        <li>A cat or dog got to it</li>
-        <li>Its parent is dead nearby</li>
-        <li>It is in danger (on a road)</li>
-        <li>It is shaking, lost, or confused</li>
-        <li>A baby is crying or walking around for a long time</li>
-        <li>A baby bird cannot flap or move away from you</li>
-        <li>A baby animal is too young to be out of its nest</li>
-        <li>A baby squirrel is alone. Look for its nest and other babies first.</li>
-        <li>An opossum measuring around a dollar in length from the tip of its nose to the base of its tail is alone</li>
-      </ul>
-    </div>
-
-    <div class="subsection">
-      <h3>OBSERVE FIRST. These are often okay:</h3>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Animal</th>
-            <th>What to do</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Bird with feathers, hopping on the ground</td>
-            <td>Leave it. Its parents are close and feed it. If it is in danger, move it to a bush nearby.</td>
-          </tr>
-          <tr>
-            <td>Bird with few or no feathers</td>
-            <td>Gently put it back in its nest. If the nest fell, tie it up in a tree nearby. Your smell will not make the parents leave it.</td>
-          </tr>
-          <tr>
-            <td>Ducklings</td>
-            <td>They can feed themselves. Their mom may leave for hours. Do not pick them up unless they are hurt or in danger.</td>
-          </tr>
-          <tr>
-            <td>Opossum</td>
-            <td>It may play dead for up to an hour. Leave it and keep pets away. Check back later.</td>
-          </tr>
-          <tr>
-            <td>Fawn (baby deer)</td>
-            <td>If it is lying still and alone, its mom is likely close. Stay back, stay out of sight, and keep dogs away. Do not touch or feed it.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="callout warning">
-      <p><strong>CALL NOW if</strong> it is hurt, in danger, its parent never comes back, or <strong>you are not sure.</strong></p>
-    </div>
-  </div>
+<div class="section-head"><div class="letter">C</div><h2>CHECK from afar <sup>[1–3]</sup></h2></div>
+<div class="content">
+<p>Watch for cars, people, and pets. Keep dogs and cats away.</p>
+<p>Stay out of reach. Even baby animals bite and scratch.</p>
+<p>Ask: is it hurt, or just alone?</p>
+<h3>CALL NOW if...</h3>
+<ul>
+<li>Something hit it, it is bleeding, or a leg or wing looks broken</li>
+<li>A cat or dog got to it</li>
+<li>Its parent is dead nearby</li>
+<li>It is in danger (on a road)</li>
+<li>It is shaking, lost, or confused</li>
+<li>A baby is crying or walking around for a long time</li>
+<li>A baby bird cannot flap or move away from you</li>
+<li>A baby animal is too young to be out of its nest</li>
+<li>A baby squirrel is alone. Look for its nest and other babies first.</li>
+<li>An opossum measuring around a dollar in length from the tip of its nose to the base of its tail is alone</li>
+</ul>
+<h3>OBSERVE FIRST. These are often okay:</h3>
+<table>
+<thead><tr><th>Animal</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Bird with feathers, hopping on the ground</td><td>Leave it. Its parents are close and feed it. If it is in danger, move it to a bush nearby.</td></tr>
+<tr><td>Bird with few or no feathers</td><td>Gently put it back in its nest. If the nest fell, tie it up in a tree nearby. Your smell will not make the parents leave it.</td></tr>
+<tr><td>Ducklings</td><td>They can feed themselves. Their mom may leave for hours. Do not pick them up unless they are hurt or in danger.</td></tr>
+<tr><td>Opossum</td><td>It may play dead for up to an hour. Leave it and keep pets away. Check back later.</td></tr>
+<tr><td>Fawn (baby deer)</td><td>If it is lying still and alone, its mom is likely close. Stay back, stay out of sight, and keep dogs away. Do not touch or feed it.</td></tr>
+</tbody>
+</table>
+<p><b>CALL NOW if</b> it is hurt, in danger, its parent never comes back, or <b>you are not sure.</b></p>
+</div>
 </section>
 
 <section>
-  <div class="section-heading">
-    <span class="section-letter">A</span>
-    <h2>ASK for help</h2>
-  </div>
-
-  <div class="content">
-    <div class="callout blue">
-      <p><strong>Call before you catch, touch, feed, or give water.</strong></p>
-    </div>
-
-    <p>Call a wildlife rehabilitator or your city's animal control. These authorities know what to do. <strong>Wait for them to instruct you.</strong> Do not drop the animal off unless they tell you to.</p>
-
-    <ul>
-      <li>They are not on call 24/7. Leave a message and be patient.</li>
-      <li>Many only take certain animals.</li>
-      <li>Most cannot meet you to collect it. Prepare to bring the animal to them.</li>
-    </ul>
-
-    <div class="subsection">
-      <h3>Have this information ready to share:</h3>
-      <ul>
-        <li>What kind of animal it is, and how big</li>
-        <li><strong>What happened</strong> (hit by a car, a cat or dog got it, fell from a tree, hit a window, or you Do not know)</li>
-        <li><strong>What you see</strong> (bleeding, cannot move, breathing hard, acting strange)</li>
-        <li>Where and when you found it</li>
-        <li>If a pet or person touched it</li>
-        <li>What you have done so far</li>
-      </ul>
-      <p class="note">It may be helpful to write this down before you call.</p>
-    </div>
-  </div>
+<div class="section-head"><div class="letter">A</div><h2>ASK for help <sup>[1, 4–6]</sup></h2></div>
+<div class="content">
+<p><b>Call before you catch, touch, feed, or give water.</b></p>
+<p>Call a wildlife rehabilitator or your city's animal control. These authorities know what to do. <b>Wait for them to instruct you.</b> Do not drop the animal off unless they tell you to.</p>
+<ul>
+<li>They are not on call 24/7. Leave a message and be patient.</li>
+<li>Many only take certain animals.</li>
+<li>Most cannot meet you to collect it. Prepare to bring the animal to them.</li>
+</ul>
+<h3>Have this information ready to share:</h3>
+<ul>
+<li>What kind of animal it is, and how big</li>
+<li><b>What happened</b> (hit by a car, a cat or dog got it, fell from a tree, hit a window, or you Do not know)</li>
+<li><b>What you see</b> (bleeding, cannot move, breathing hard, acting strange)</li>
+<li>Where and when you found it</li>
+<li>If a pet or person touched it</li>
+<li>What you have done so far</li>
+</ul>
+<p><i>It may be helpful to write this down before you call.</i></p>
+</div>
 </section>
 
 <section>
-  <div class="section-heading">
-    <span class="section-letter">L</span>
-    <h2>LISTEN to how to collect it</h2>
-  </div>
-
-  <div class="content">
-    <p><strong>Every animal is different.</strong> You may need to use different tools or techniques depending on the situation and the animal you are dealing with. <strong>Do not try to catch it before they answer.</strong></p>
-
-    <div class="callout warning">
-      <h3>Do not try to collect the following:</h3>
-      <ul>
-        <li>Bats</li>
-        <li>Raccoons</li>
-        <li>Skunks</li>
-        <li>Foxes</li>
-        <li>Coyotes</li>
-        <li>Hawks</li>
-        <li>Owls</li>
-        <li>Fully grown deer</li>
-        <li>Snakes</li>
-      </ul>
-    </div>
-  </div>
+<div class="section-head"><div class="letter">L</div><h2>LISTEN to how to collect it <sup>[1, 4–6]</sup></h2></div>
+<div class="content">
+<p><b>Every animal is different.</b> You may need to use different tools or techniques depending on the situation and the animal you are dealing with. <b>Do not try to catch it before they answer.</b></p>
+<h3>Do not try to collect the following:</h3>
+<ul>
+<li>Bats</li>
+<li>Raccoons</li>
+<li>Skunks</li>
+<li>Foxes</li>
+<li>Coyotes</li>
+<li>Hawks</li>
+<li>Owls</li>
+<li>Fully grown deer</li>
+<li>Snakes</li>
+</ul>
+</div>
 </section>
 
 <section>
-  <div class="section-heading">
-    <span class="section-letter">M</span>
-    <h2>MOVE it as told</h2>
-  </div>
-
-  <div class="content">
-    <div class="callout">
-      <p><strong>Go where and when the authorities tell you.</strong> Keep the journey <strong>calm. Avoid any unnecessary handling and stimulation.</strong></p>
-    </div>
-  </div>
+<div class="section-head"><div class="letter">M</div><h2>MOVE it as told <sup>[1, 3, 5]</sup></h2></div>
+<div class="content">
+<p><b>Go where and when the authorities tell you.</b> Keep the journey <b>calm. Avoid any unnecessary handling and stimulation.</b></p>
+</div>
 </section>
 
 <section>
-  <div class="content">
-    <h2>DO NOT…</h2>
-    <ul>
-      <li>Do not give the animal food or water.</li>
-      <li>Do not attempt to keep it as a pet or rehabilitate it yourself.</li>
-      <li>Do not handle an adult wild animal without authorization from the appropriate authorities.</li>
-    </ul>
-  </div>
+<div class="content">
+<h2>DO NOT… <sup>[3, 4, 6]</sup></h2>
+<ul>
+<li>Do not give the animal food or water.</li>
+<li>Do not attempt to keep it as a pet or rehabilitate it yourself.</li>
+<li>Do not handle an adult wild animal without authorization from the appropriate authorities.</li>
+</ul>
+</div>
 </section>
 
 <section>
-  <div class="content">
-    <h2>WHO TO CALL</h2>
-
-    <p><strong>Scan the QR code for phone numbers, hours, and the closest help.</strong></p>
-
-    <ul>
-      <li>Ohlone Humane Society Wildlife Rehabilitation Center</li>
-      <li>Lindsay Wildlife Experience</li>
-      <li>Wildlife Center of Silicon Valley</li>
-      <li>California Department of Fish and Wildlife rehabilitator list</li>
-      <li>Animal Help Now (ahnow.org)</li>
-      <li>Your city's animal control</li>
-    </ul>
-
-    <table class="directory">
-      <thead>
-        <tr>
-          <th>County</th>
-          <th>City</th>
-          <th>Name</th>
-          <th>Phone</th>
-          <th>Email</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Alameda</td>
-          <td>Newark</td>
-          <td><a href="https://www.ohlonehumanesociety.org/wildlife-rehabilitation/" target="_blank" rel="noopener">Ohlone Humane Society</a></td>
-          <td class="phone"><a href="tel:+15107979449">(510) 797-9449</a></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>Alameda</td>
-          <td>Oakland</td>
-          <td><a href="https://www.yuwr.org/" target="_blank" rel="noopener">Yggdrasil Urban Wildlife</a></td>
-          <td class="phone"><a href="tel:+15104219897">(510) 421-9897</a></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>Contra Costa</td>
-          <td>Walnut Creek</td>
-          <td><a href="https://www.lindsaywildlife.org/" target="_blank" rel="noopener">Lindsay Wildlife Museum</a></td>
-          <td class="phone"><a href="tel:+19259351978">(925) 935-1978</a></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>Marin</td>
-          <td>San Rafael</td>
-          <td><a href="https://www.discoverwildcare.org/" target="_blank" rel="noopener">WildCare</a></td>
-          <td class="phone"><a href="tel:+14154567283">(415) 456-7283</a></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>San Mateo</td>
-          <td>San Mateo</td>
-          <td><a href="https://www.phs-spca.org/" target="_blank" rel="noopener">Peninsula Humane Society</a></td>
-          <td class="phone"><a href="tel:+16503407022">(650) 340-7022</a></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>Santa Clara</td>
-          <td>Morgan Hill</td>
-          <td><a href="https://www.werc-ca.org/" target="_blank" rel="noopener">Wildlife Education and Rehabilitation Center</a></td>
-          <td class="phone"><a href="tel:+14087799372">(408) 779-9372</a></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>Santa Clara</td>
-          <td>San Jose</td>
-          <td><a href="https://www.wcsv.org/" target="_blank" rel="noopener">Wildlife Center of Silicon Valley</a></td>
-          <td class="phone"><a href="tel:+14089299453">(408) 929-9453</a></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>Santa Cruz</td>
-          <td>Santa Cruz</td>
-          <td><a href="https://www.nativeanimalrescue.org/" target="_blank" rel="noopener">Native Animal Rescue</a></td>
-          <td class="phone"><a href="tel:+18314620726">(831) 462-0726</a></td>
-          <td></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+<div class="content">
+<h2>WHO TO CALL <sup>[1]</sup></h2>
+<p><strong>Scan the QR code for phone numbers, hours, and the closest help.</strong></p>
+<div class="directory-wrap">
+<table class="directory">
+<thead><tr><th>County</th><th>City</th><th>Name</th><th>Phone</th><th>Mammals</th><th>Bird</th><th>Amphibian-Reptile</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Alameda</td><td>Hayward</td><td><a href="https://haywardrec.org/" target="_blank" rel="noopener">Sulphur Creek Nature Center</a></td><td><a href="tel:5108816747">(510) 881-6747</a></td><td>Yes</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>Alameda</td><td>Newark</td><td><a href="https://www.ohlonehumanesociety.org/wildlife-rehabilitation/" target="_blank" rel="noopener">Ohlone Humane Society</a></td><td><a href="tel:5107979449">(510) 797-9449</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Amador</td><td>Jackson</td><td><a href="https://www.pawspartners.org/" target="_blank" rel="noopener">Tri County Wildlife Care</a></td><td><a href="tel:2092833245">(209) 283-3245</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Butte</td><td>Chico</td><td><a href="https://www.bidwellwildliferehab.org/" target="_blank" rel="noopener">Bidwell Wildlife Rehabilitation</a></td><td><a href="https://www.bidwellwildliferehab.org/">Use online submission form</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Contra Costa</td><td>Walnut Creek</td><td><a href="https://www.lindsaywildlife.org/" target="_blank" rel="noopener">Lindsay Wildlife Museum</a></td><td><a href="tel:9259351978">(925) 935-1978</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>El Dorado</td><td>Placerville</td><td><a href="https://www.sierrawildliferescue.org/" target="_blank" rel="noopener">Sierra Wildlife Rescue</a></td><td><a href="tel:5306214661">(530) 621-4661</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>El Dorado</td><td>South Lake Tahoe</td><td><a href="https://www.ltwc.org/" target="_blank" rel="noopener">Lake Tahoe Wildlife Care</a></td><td><a href="tel:5305772273">(530) 577-2273</a></td><td>Yes</td><td>Yes</td><td></td><td>Not taking bears</td></tr>
+<tr><td>Humboldt</td><td>Arcata</td><td><a href="https://birdallyx.net/" target="_blank" rel="noopener">Humboldt Wildlife Care Center</a></td><td><a href="tel:7078228839">(707) 822-8839</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Inyo</td><td>Bishop</td><td><a href="https://www.eswildcare.org/" target="_blank" rel="noopener">WildCare Eastern Sierra</a></td><td><a href="tel:7609372450">(760) 937-2450</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Kern</td><td>Bakersfield</td><td><a href="https://www.calmzoo.org/" target="_blank" rel="noopener">California Living Museum</a></td><td><a href="tel:6618722256">(661) 872-2256</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Lake</td><td>Lakeport</td><td><a href="https://www.wassonmemorialvet.com/" target="_blank" rel="noopener">Wasson Memorial Veterinary Clinic</a></td><td><a href="tel:7072635380">(707) 263-5380</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Los Angeles</td><td>Malibu</td><td><a href="https://www.cawildlife.org/" target="_blank" rel="noopener">California Wildlife Center</a></td><td><a href="tel:3104589453">(310) 458-9453</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Los Angeles</td><td>Pasadena</td><td><a href="https://www.pasadenahumane.org/" target="_blank" rel="noopener">Pasadena Humane Society</a></td><td><a href="tel:6263441129">(626) 344-1129</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Los Angeles</td><td>Malibu</td><td><a href="https://coastandcanyonwildlife.org/" target="_blank" rel="noopener">Coast &amp; Canyon Wildlife</a></td><td><a href="tel:3104801760">(310) 480-1760</a></td><td>Yes</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>Los Angeles</td><td>San Pedro</td><td><a href="https://www.birdrescue.org/" target="_blank" rel="noopener">International Bird Rescue (San Pedro)</a></td><td><a href="tel:3105142573">(310) 514-2573</a></td><td>No</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>Los Angeles</td><td>Santa Clarita</td><td>Squirrel Whisperer Rehabilitation</td><td><a href="tel:6612517978">(661) 251-7978</a></td><td>Yes</td><td>No</td><td>No</td><td>Small mammals only</td></tr>
+<tr><td>Los Angeles</td><td>Manhattan Beach</td><td>LA Bat Rescue</td><td><a href="tel:3103655656">(310) 365-5656</a></td><td>Yes</td><td>No</td><td>No</td><td>Bats only</td></tr>
+<tr><td>Los Angeles</td><td>San Dimas</td><td>San Dimas Raptor Rescue</td><td><a href="tel:6265595732">(626) 559-5732</a></td><td>No</td><td>Yes</td><td>No</td><td>Specialize in birds of prey (raptors)</td></tr>
+<tr><td>Los Angeles</td><td>Lancaster</td><td>Antelope Valley Wildlife Rescue and Rehabilitation</td><td><a href="tel:6612724551">(661) 272-4551</a></td><td>Yes</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>Los Angeles</td><td>Pasadena</td><td><a href="https://www.cleoscrittercare.com/" target="_blank" rel="noopener">Cleo's Critter Care</a></td><td><a href="tel:6267150262">(626) 715-0262</a></td><td>Yes</td><td>No</td><td>No</td><td></td></tr>
+<tr><td>Marin</td><td>San Rafael</td><td><a href="https://www.discoverwildcare.org/" target="_blank" rel="noopener">WildCare</a></td><td><a href="tel:4154567283">(415) 456-7283</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Mendocino</td><td>Willits</td><td>Mendocino Fawn Rescue</td><td><a href="tel:9518520513">(951) 852-0513</a></td><td>Yes</td><td>No</td><td>No</td><td>Fawn only</td></tr>
+<tr><td>Monterey</td><td>Monterey</td><td><a href="https://www.spcamc.org/" target="_blank" rel="noopener">SPCA of Monterey County</a></td><td><a href="tel:8312645427">(831) 264-5427</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Napa</td><td>Napa</td><td><a href="https://www.napawildliferescue.org/" target="_blank" rel="noopener">Napa Wildlife Rescue</a></td><td><a href="tel:7072244295">(707) 224-4295</a></td><td>Yes</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>Nevada</td><td>Penn Valley</td><td><a href="https://www.norcalraptors911.org/" target="_blank" rel="noopener">Hamilton Raptor Center</a></td><td><a href="tel:5304329467">(530) 432-9467</a></td><td>No</td><td>Yes</td><td>No</td><td>Raptors only</td></tr>
+<tr><td>Orange</td><td>Fountain Valley</td><td><a href="https://www.songbirdcareandeducation.org/" target="_blank" rel="noopener">Songbird Care and Education Center</a></td><td><a href="tel:7142226817">(714) 222-6817</a></td><td>No</td><td>Yes</td><td>No</td><td>Songbirds only</td></tr>
+<tr><td>Orange</td><td>Huntington</td><td><a href="https://www.wwccoc.org/" target="_blank" rel="noopener">Wetlands and Wildlife Care Center</a></td><td><a href="tel:7143745587">(714) 374-5587</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Orange</td><td>Lake Forest</td><td><a href="https://www.ocbpc.org/" target="_blank" rel="noopener">Orange County Bird of Prey Center</a></td><td><a href="tel:9498370786">(949) 837-0786</a></td><td>No</td><td>Yes</td><td>No</td><td>Eagles and raptors only</td></tr>
+<tr><td>Orange</td><td>Mission Viejo</td><td><a href="https://www.cityofmissionviejo.org/" target="_blank" rel="noopener">Mission Viejo Animal Services</a></td><td><a href="tel:9494703045">(949) 470-3045</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Orange</td><td>Anaheim</td><td>Wildlife Foster Program</td><td><a href="tel:7147428895">(714) 742-8895</a></td><td>Yes</td><td></td><td></td><td></td></tr>
+<tr><td>Placer</td><td>Auburn</td><td><a href="https://www.goldcountrywildliferescue.org/" target="_blank" rel="noopener">Gold Country Wildlife Rescue</a></td><td><a href="tel:5308850862">(530) 885-0862</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Placer</td><td>Roseville</td><td><a href="https://www.birdofpreyhealthgroup.org/" target="_blank" rel="noopener">Bird of Prey Health Group</a></td><td><a href="tel:9167736049">(916) 773-6049</a></td><td>No</td><td>Yes</td><td>No</td><td>Eagles and raptors only</td></tr>
+<tr><td>Riverside</td><td>Riverside</td><td><a href="https://www.sunshinehavenwildlife.com/" target="_blank" rel="noopener">Sunshine Haven</a></td><td><a href="tel:9515888811">(951) 588-8811</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Riverside</td><td>Indio</td><td><a href="https://desertwildlifecenter.org/" target="_blank" rel="noopener">Desert Wildlife Center</a></td><td><a href="tel:7602035500">(760) 203-5500</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Riverside</td><td>Temecula</td><td><a href="https://ivwildlifeproject.org/" target="_blank" rel="noopener">Inland Valley Wildlife Project</a></td><td><a href="tel:9517572968">(951) 757-2968</a></td><td>Yes</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>Sacramento</td><td>Sacramento</td><td><a href="https://wildlifecareassociation.com/" target="_blank" rel="noopener">Wildlife Care Association</a></td><td><a href="tel:9169659453">(916) 965-9453</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>San Bernardino</td><td>Big Bear Lake</td><td><a href="https://www.bigbearzoo.org/" target="_blank" rel="noopener">Big Bear Alpine Zoo</a></td><td><a href="tel:9095841299">(909) 584-1299</a></td><td>Yes</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>San Bernardino</td><td>Oak Glen</td><td>Bear Paw Ranch Wildlife Rehabilitation</td><td><a href="tel:9097901010">(909) 790-1010</a></td><td>Yes</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>San Bernardino</td><td>Upland</td><td>JM Rescues</td><td><a href="tel:6263477704">(626) 347-7704</a></td><td>Yes</td><td>No</td><td>No</td><td></td></tr>
+<tr><td>San Diego</td><td>Chula Vista</td><td><a href="https://www.hummingbirdrescuecenter.org/" target="_blank" rel="noopener">Hummingbird Rescue Center</a></td><td><a href="tel:6194205156">(619) 420-5156</a></td><td>No</td><td>Yes</td><td>No</td><td>Hummingbirds only</td></tr>
+<tr><td>San Diego</td><td>Ramona</td><td><a href="https://www.sdhumane.org/" target="_blank" rel="noopener">Project Wildlife - Ramona</a></td><td><a href="tel:6192997012">(619) 299-7012</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>San Diego</td><td>San Diego</td><td><a href="https://www.sdhumane.org/" target="_blank" rel="noopener">Project Wildlife - San Diego</a></td><td><a href="tel:6192997012">(619) 299-7012</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>San Diego</td><td>Jamul</td><td><a href="https://www.socalparrot.org/" target="_blank" rel="noopener">So Cal Wildlife</a></td><td><a href="tel:8557374953">(855) 737-4953</a></td><td>No</td><td>Yes</td><td>No</td><td>Songbirds only</td></tr>
+<tr><td>San Diego</td><td>San Diego</td><td><a href="https://seaworld.com/" target="_blank" rel="noopener">SeaWorld</a></td><td><a href="tel:8005417325">(800) 541-7325</a></td><td>No</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>San Diego</td><td>Solana Beach</td><td><a href="https://www.shalomwildlifehospital.org/" target="_blank" rel="noopener">Shalom Wildlife Hospital</a></td><td><a href="tel:8587551511">(858) 755-1511</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Accepting wildlife under 10 lbs</td></tr>
+<tr><td>San Francisco</td><td>San Francisco</td><td><a href="https://www.yuwr.org/" target="_blank" rel="noopener">Yggdrasil Urban Wildlife</a></td><td><a href="tel:5104219897">(510) 421-9897</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>San Luis Obispo</td><td>Morro Bay</td><td><a href="https://www.pacificwildlifecare.org/" target="_blank" rel="noopener">Pacific Wildlife Care</a></td><td><a href="tel:8057729494">(805) 772-9494</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>San Mateo</td><td>Burlingame</td><td><a href="https://phs-spca.org/found-a-wild-animal/" target="_blank" rel="noopener">PHS/SPCA Tom &amp; Annette Lantos Center for Compassion</a></td><td><a href="tel:6503407022">(650) 340-7022</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Wildlife intake from 9 AM; 7 days a week</td></tr>
+<tr><td>Santa Barbara</td><td>Santa Barbara</td><td><a href="https://www.sbwcn.org/" target="_blank" rel="noopener">Santa Barbara Wildlife Care Network</a></td><td><a href="tel:8056811080">(805) 681-1080</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Santa Clara</td><td>Morgan Hill</td><td><a href="https://www.werc-ca.org/" target="_blank" rel="noopener">Wildlife Education and Rehabilitation Center</a></td><td><a href="tel:4087799372">(408) 779-9372</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Santa Clara</td><td>San Jose</td><td><a href="https://phs-spca.org/found-animal-south-bay/" target="_blank" rel="noopener">PHS/SPCA South Bay Intake</a></td><td><a href="tel:6503407022">(650) 340-7022</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td>3027 Penitencia Creek Rd; 9 AM–6 PM, 7 days a week</td></tr>
+<tr><td>Santa Clara</td><td>Saratoga</td><td><a href="https://phs-spca.org/about/wildlife-care-center/" target="_blank" rel="noopener">PHS/SPCA Wildlife Care Center</a></td><td><a href="tel:6503407022">(650) 340-7022</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td>24103 Congress Springs Rd; 9 AM–6 PM, 7 days a week</td></tr>
+<tr><td>Santa Cruz</td><td>Santa Cruz</td><td><a href="https://www.nativeanimalrescue.org/" target="_blank" rel="noopener">Native Animal Rescue</a></td><td><a href="tel:8314620726">(831) 462-0726</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Shasta</td><td>Anderson</td><td><a href="https://www.shastawildlife.org/" target="_blank" rel="noopener">Shasta Wildlife Rescue and Rehabilitation</a></td><td><a href="tel:5303659453">(530) 365-9453</a></td><td>Yes</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>Shasta</td><td>Manton</td><td><a href="https://www.thebattlecreekalliance.org/" target="_blank" rel="noopener">Defiance Canyon Raptor Rescue Center</a></td><td><a href="tel:5304745803">(530) 474-5803</a></td><td>No</td><td>Yes</td><td>No</td><td>Eagles, raptors, and corvids</td></tr>
+<tr><td>Solano</td><td>Fairfield</td><td><a href="https://www.birdrescue.org/" target="_blank" rel="noopener">International Bird Rescue (Fairfield)</a></td><td><a href="tel:7072070380">(707) 207-0380</a></td><td>No</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>Solano</td><td>Fairfield</td><td>Solano Wildlife Rescue, Rehabilitation and Education Center</td><td><a href="tel:7077203747">(707) 720-3747</a></td><td>Yes</td><td>No</td><td>No</td><td></td></tr>
+<tr><td>Sonoma</td><td>Santa Rosa</td><td><a href="https://www.scwildliferescue.org/" target="_blank" rel="noopener">Sonoma County Wildlife Rescue</a></td><td><a href="tel:7079920274">(707) 992-0274</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Sonoma</td><td>Santa Rosa</td><td><a href="https://www.birdrescuecenter.org/" target="_blank" rel="noopener">Bird Rescue Center</a></td><td><a href="tel:7075232473">(707) 523-2473</a></td><td>No</td><td>Yes</td><td>No</td><td>Birds only</td></tr>
+<tr><td>Sonoma</td><td>Sebastopol</td><td><a href="https://www.nativesongbirdcare.org/" target="_blank" rel="noopener">Native Songbird Care and Conservation</a></td><td><a href="tel:7074846502">(707) 484-6502</a></td><td>No</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>Sonoma</td><td>Petaluma</td><td><a href="https://www.fawnrescue.org/" target="_blank" rel="noopener">Fawn Rescue of Sonoma County</a></td><td><a href="tel:7079314550">(707) 931-4550</a></td><td>Yes</td><td>No</td><td>No</td><td>Deer fawn only</td></tr>
+<tr><td>Stanislaus</td><td>Hughson</td><td><a href="https://www.stanislauswildlife.org/" target="_blank" rel="noopener">Stanislaus Wildlife Care Center</a></td><td><a href="tel:2098839414">(209) 883-9414</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
+<tr><td>Tulare</td><td>Springville</td><td><a href="https://tcoe.org/" target="_blank" rel="noopener">SCICON Raptor Center</a></td><td><a href="tel:4422722742">(442) 272-2742</a></td><td>No</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>Tuolumne</td><td>Sonora</td><td><a href="https://www.mlwild.org/" target="_blank" rel="noopener">Mother Lode Wildlife Care</a></td><td>209-677-7249</td><td>Yes</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>Ventura</td><td>Camarillo</td><td>Camarillo Wildlife Rehabilitation</td><td><a href="tel:8054827617">(805) 482-7617</a></td><td>Yes</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>Ventura</td><td>Ojai</td><td><a href="https://www.ojairaptorcenter.org/" target="_blank" rel="noopener">Ojai Raptor Center</a></td><td><a href="tel:8056496884">(805) 649-6884</a></td><td>No</td><td>Yes</td><td>No</td><td>Birds only</td></tr>
+<tr><td>Ventura</td><td>Simi Valley</td><td><a href="https://www.wildlifecareofventura.org/" target="_blank" rel="noopener">Wildlife Care of Southern California</a></td><td><a href="tel:8055813911">(805) 581-3911</a></td><td>Yes</td><td>Yes</td><td>No</td><td></td></tr>
+<tr><td>Ventura</td><td>Thousand Oaks</td><td><a href="https://www.squirrelmender.com/" target="_blank" rel="noopener">Squirrelmender Wildlife Rehabilitation</a></td><td><a href="tel:8053380481">(805) 338-0481</a></td><td>Yes</td><td>No</td><td>No</td><td>Small mammals only</td></tr>
+<tr><td>Ventura</td><td>Oak View</td><td>Ojai Valley Wildlife Care</td><td><a href="tel:8057588190">(805) 758-8190</a></td><td>Yes</td><td>No</td><td>No</td><td></td></tr>
+<tr><td>Yolo</td><td>Davis</td><td><a href="https://crc.vetmed.ucdavis.edu/" target="_blank" rel="noopener">California Raptor Center</a></td><td><a href="tel:5307526091">(530) 752-6091</a></td><td>No</td><td>Yes</td><td>No</td><td>Eagles and raptors only</td></tr>
+<tr><td>Yolo</td><td>Davis</td><td><a href="https://www.norcalbats.org/" target="_blank" rel="noopener">NorCal Bats</a></td><td><a href="tel:5309021918">(530) 902-1918</a></td><td>Yes</td><td>No</td><td>No</td><td>Bats only</td></tr>
+</tbody>
+</table>
+</div>
+<p class="source-note">Facility names, contact details, species categories, and notes are reproduced from the California Department of Fish and Wildlife directory. Contact a facility before transporting an animal; acceptance and contact information can change.</p>
+</div>
 </section>
 
-<section class="end-section">
-  <div class="content">
-    <h2>IF YOU GET HURT</h2>
-
-    <div class="callout warning">
-      <p><strong>Stop what you are doing.</strong></p>
-    </div>
-
-    <ul>
-      <li><strong>Bitten or scratched?</strong> Wash it with soap and water right away. Then get medical advice.</li>
-      <li><strong>A bat touched you, or any wild animal bit you?</strong> Also call animal control or your county health department.</li>
-      <li><strong>Bleeding a lot or a deep cut?</strong> Call 911.</li>
-    </ul>
-
-    <p>Make sure to <strong>tell the doctor that the animal was wild.</strong></p>
-  </div>
+<section>
+<div class="content">
+<h2>IF YOU GET HURT <sup>[7, 8]</sup></h2>
+<div class="panel alert"><p><strong>Stop what you are doing.</strong></p></div>
+<ul>
+<li><strong>Bitten or scratched?</strong> Wash it with soap and water right away. Then get medical advice.</li>
+<li><strong>A bat touched you, or any wild animal bit you?</strong> Also call animal control or your county health department.</li>
+<li><strong>Bleeding a lot or a deep cut?</strong> Call 911.</li>
+</ul>
+<p>Make sure to <strong>tell the doctor that the animal was wild.</strong></p>
+</div>
 </section>
 
-<footer class="review">
-  <p><em>Reviewed by [VETERINARIAN, CREDENTIALS], [WILDLIFE REHABILITATOR WHO, CREDENTIALS]. Art by [artist]. Sources: Ohlone Humane Society, Lindsay Wildlife Experience, Wildlife Center of Silicon Valley, Oakland Zoo, San Diego Humane Society, CDC, CDFW [add Humane World once read]. Information current as of December 2026. Scan for the latest updates.</em></p>
-</footer>
+<section class="sources">
+<div class="content">
+<h2>Sources</h2>
+<ol>
+<li><strong>California Department of Fish and Wildlife.</strong> <a href="https://wildlife.ca.gov/Conservation/Laboratories/Wildlife-Health/Rehab/Facilities" target="_blank" rel="noopener">Wildlife Rehabilitation Facilities in California</a>.</li>
+<li><strong>Oakland Zoo.</strong> <a href="https://www.oaklandzoo.org/found-or-injured-wildlife-guide/" target="_blank" rel="noopener">Found or Injured Wildlife Guide</a>.</li>
+<li><strong>Humane World for Animals.</strong> <a href="https://www.humaneworld.org/en/resources/how-help-orphaned-injured-baby" target="_blank" rel="noopener">How to Help Orphaned or Injured Baby Wild Animals</a>.</li>
+<li><strong>Ohlone Humane Society.</strong> <a href="https://ohlonehumanesociety.org/wildlife-rehabilitation/" target="_blank" rel="noopener">Wildlife Rehabilitation Center</a>.</li>
+<li><strong>Lindsay Wildlife.</strong> <a href="https://lindsaywildlife.org/found-animal/" target="_blank" rel="noopener">Found an Animal?</a>.</li>
+<li><strong>Peninsula Humane Society &amp; SPCA.</strong> <a href="https://phs-spca.org/found-a-wild-animal/" target="_blank" rel="noopener">Found a Wild Animal</a>.</li>
+<li><strong>Peninsula Humane Society &amp; SPCA.</strong> <a href="https://phs-spca.org/found-animal-south-bay/" target="_blank" rel="noopener">Found an Animal? South Bay</a>.</li>
+<li><strong>Peninsula Humane Society &amp; SPCA.</strong> <a href="https://phs-spca.org/about/wildlife-care-center/" target="_blank" rel="noopener">Wildlife Care Center</a>.</li>
+<li><strong>Wildlife Center of Silicon Valley.</strong> <a href="https://wcsv.org/" target="_blank" rel="noopener">Now part of the Peninsula Humane Society &amp; SPCA</a>.</li>
+<li><strong>Centers for Disease Control and Prevention.</strong> <a href="https://www.cdc.gov/healthy-pets/about/wildlife.html" target="_blank" rel="noopener">Wildlife: Preventing bites and scratches</a>.</li>
+<li><strong>Centers for Disease Control and Prevention.</strong> <a href="https://www.cdc.gov/rabies/when-to-seek-care/" target="_blank" rel="noopener">Rabies Prevention and Control: When to Seek Care</a>.</li>
+<li><strong>Animal Help Now.</strong> <a href="https://ahnow.org/" target="_blank" rel="noopener">Wildlife emergency resource</a>.</li>
+</ol>
+<p><em>Information current as of December 2026. Scan for the latest updates.</em></p>
+</div>
+</section>
 
+<footer><div class="content">Reviewed by [VETERINARIAN, CREDENTIALS], [WILDLIFE REHABILITATOR WHO, CREDENTIALS].</div></footer>
 </main>
 </body>
 </html>
