@@ -89,6 +89,19 @@ sup{font:600 .65em "DM Sans",sans-serif;color:var(--rust);vertical-align:super}
     break-inside: avoid;
   }
 }
+ @media print {
+  .download-button {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  section {
+    break-inside: avoid;
+  }
+}
 </style>
 </head>
 <body>
