@@ -8,10 +8,18 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap');
 
 :root {
- --ink:#263b32; --olive:#53694e; --moss:#7c8a69; --paper:#f7f5ed;
- --white:#fffefa; --line:#d8d9cb; --rust:#a45d45; --pale:#e8ecdf;
- --blue:#e8eeeb; --muted:#68766d;
+ --ink:#263b32;
+ --olive:#53694e;
+ --moss:#7c8a69;
+ --paper:#f7f5ed;
+ --white:#fffefa;
+ --line:#d8d9cb;
+ --rust:#a45d45;
+ --pale:#e8ecdf;
+ --blue:#e8eeeb;
+ --muted:#68766d;
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 "DM Sans",sans-serif}
@@ -19,117 +27,348 @@ a{color:var(--olive);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--rust)}
 .page{max-width:1180px;margin:auto;padding:0 34px}
 .topline{height:8px;background:var(--olive)}
-header{padding:72px 0 54px;border-bottom:1px solid var(--line);position:relative}
-.kicker{font-size:.72rem;letter-spacing:.19em;text-transform:uppercase;color:var(--olive);font-weight:700}
-h1,h2,h3,h4{font-family:"Libre Baskerville",Georgia,serif;font-weight:400;line-height:1.22}
-h1{font-size:clamp(2.8rem,7.2vw,6.4rem);letter-spacing:-.055em;max-width:850px;margin:18px 0 20px}
-header h4{font:700 .95rem "DM Sans",sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--olive);margin:0}
-header p{max-width:650px;font:1.18rem/1.6 "Libre Baskerville",Georgia,serif;color:#58675c;margin:26px 0 0}
+
+header{
+  padding:72px 0 54px;
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+
+.kicker{
+  font-size:.72rem;
+  letter-spacing:.19em;
+  text-transform:uppercase;
+  color:var(--olive);
+  font-weight:700;
+}
+
+h1,h2,h3,h4{
+  font-family:"Libre Baskerville",Georgia,serif;
+  font-weight:400;
+  line-height:1.22;
+}
+
+h1{
+  font-size:clamp(2.8rem,7.2vw,6.4rem);
+  letter-spacing:-.055em;
+  max-width:850px;
+  margin:18px 0 20px;
+}
+
+header h4{
+  font:700 1.05rem "DM Sans",sans-serif;
+  letter-spacing:.19em;
+  text-transform:uppercase;
+  color:var(--olive);
+  margin:0;
+}
+
+header p{
+  max-width:650px;
+  font:1.18rem/1.6 "Libre Baskerville",Georgia,serif;
+  color:#58675c;
+  margin:26px 0 0;
+}
+
+.download{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin-top:30px;
+  padding:13px 20px;
+  background:var(--olive);
+  color:#fffefa;
+  border:1px solid var(--olive);
+  text-decoration:none;
+  font-weight:700;
+  font-size:.88rem;
+  letter-spacing:.02em;
+  transition:.2s;
+}
+
+.download:hover{background:var(--ink);color:white}
+.download svg{width:17px;height:17px}
 
 .download-button{
- display:inline-flex;
- align-items:center;
- gap:12px;
- margin-top:30px;
- padding:13px 20px;
- background:var(--olive);
- color:#fffefa;
- border:1px solid var(--olive);
- font-weight:700;
- font-size:.88rem;
- letter-spacing:.02em;
- transition:.2s;
- cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin-top:30px;
+  padding:13px 20px;
+  background:var(--olive);
+  color:var(--white);
+  border:1px solid var(--olive);
+  font-weight:700;
+  font-size:.88rem;
+  letter-spacing:.02em;
+  cursor:pointer;
+  transition:.2s;
 }
-.download-button:hover{background:var(--ink);color:white}
-.download-button svg{width:17px;height:17px}
 
-section{padding:62px 0;border-bottom:1px solid var(--line)}
-.section-head{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:start;margin-bottom:28px}
-.letter{font:italic clamp(4rem,8vw,7rem)/.9 "Libre Baskerville",Georgia,serif;color:var(--rust);border-right:1px solid var(--line);padding-right:18px}
-h2{font-size:clamp(1.8rem,4vw,3rem);margin:0;max-width:780px}
-.content{max-width:900px;margin-left:130px}
+.download-button:hover{
+  background:var(--ink);
+  color:white;
+}
+
+.download-button svg{
+  width:17px;
+  height:17px;
+}
+
+/* CALM INTRODUCTION */
+
+.calm-intro{
+  max-width:760px;
+  margin:48px 0 0;
+  padding:25px 0 0;
+  border-top:1px solid var(--line);
+}
+
+.calm-intro h2{
+  font-family:"Libre Baskerville",Georgia,serif;
+  font-size:clamp(1.65rem,3vw,2.25rem);
+  letter-spacing:-.035em;
+  color:var(--ink);
+  margin:0 0 23px;
+  font-weight:400;
+}
+
+.calm-letters{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  max-width:700px;
+}
+
+.calm-letters div{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+}
+
+.calm-letters span{
+  font-family:"Libre Baskerville",Georgia,serif;
+  font-size:clamp(2.3rem,4vw,3.1rem);
+  line-height:1;
+  color:var(--rust);
+}
+
+.calm-letters p{
+  margin:0;
+  font-family:"DM Sans",sans-serif;
+  font-size:.73rem;
+  line-height:1.3;
+  font-weight:700;
+  letter-spacing:.08em;
+  color:var(--ink);
+}
+
+section{
+  padding:62px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.section-head{
+  display:grid;
+  grid-template-columns:110px minmax(0,1fr);
+  gap:20px;
+  align-items:start;
+  margin-bottom:28px;
+}
+
+.letter{
+  font:italic clamp(4rem,8vw,7rem)/.9 "Libre Baskerville",Georgia,serif;
+  color:var(--rust);
+  border-right:1px solid var(--line);
+  padding-right:18px;
+}
+
+h2{
+  font-size:clamp(1.8rem,4vw,3rem);
+  margin:0;
+  max-width:780px;
+}
+
+.content{
+  max-width:900px;
+  margin-left:130px;
+}
+
 p{margin:0 0 16px}
 ul{padding-left:22px;margin:12px 0 24px}
 li{padding-left:5px;margin:7px 0}
 strong{font-weight:700}
-h3{font-size:1.35rem;margin:32px 0 14px;color:var(--olive)}
-.panel{padding:24px 28px;margin:26px 0;background:var(--pale);border-left:3px solid var(--olive)}
-.panel.alert{background:#f1e7df;border-left-color:var(--rust)}
-.panel.blue{background:var(--blue);border-left-color:#80958c}
+
+h3{
+  font-size:1.35rem;
+  margin:32px 0 14px;
+  color:var(--olive);
+}
+
+.panel{
+  padding:24px 28px;
+  margin:26px 0;
+  background:var(--pale);
+  border-left:3px solid var(--olive);
+}
+
+.panel.alert{
+  background:#f1e7df;
+  border-left-color:var(--rust);
+}
+
+.panel.blue{
+  background:var(--blue);
+  border-left-color:#80958c;
+}
+
 .panel h3{margin:0 0 10px}
 .panel p:last-child,.panel ul:last-child{margin-bottom:0}
-table{width:100%;border-collapse:collapse;margin:22px 0 26px;font-size:.91rem}
-th{background:#e5e9dc;color:var(--ink);font-weight:700;text-align:left}
-th,td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-tbody tr:nth-child(even){background:rgba(232,236,223,.38)}
-.directory-wrap{overflow-x:auto;margin-top:30px;border-top:2px solid var(--olive)}
-.directory{min-width:920px;font-size:.82rem}
-.directory th{position:sticky;top:0;background:#e5e9dc}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:22px 0 26px;
+  font-size:.91rem;
+}
+
+th{
+  background:#e5e9dc;
+  color:var(--ink);
+  font-weight:700;
+  text-align:left;
+}
+
+th,td{
+  padding:13px 12px;
+  border-bottom:1px solid var(--line);
+  vertical-align:top;
+}
+
+tbody tr:nth-child(even){
+  background:rgba(232,236,223,.38);
+}
+
+.directory-wrap{
+  overflow-x:auto;
+  margin-top:30px;
+  border-top:2px solid var(--olive);
+}
+
+.directory{
+  min-width:920px;
+  font-size:.82rem;
+}
+
+.directory th{
+  position:sticky;
+  top:0;
+  background:#e5e9dc;
+}
+
 .directory td,.directory th{padding:10px 9px}
 .directory td:nth-child(4){white-space:nowrap}
-.directory td:nth-child(5),.directory td:nth-child(6),.directory td:nth-child(7){text-align:center}
-.source-note{font-size:.9rem;color:var(--muted);margin:22px 0 0}
+.directory td:nth-child(5),
+.directory td:nth-child(6),
+.directory td:nth-child(7){text-align:center}
+
+.source-note{
+  font-size:.9rem;
+  color:var(--muted);
+  margin:22px 0 0;
+}
+
 .sources{padding:54px 0 70px}
 .sources h2{font-size:2rem;margin-bottom:22px}
 .sources ol{padding-left:23px}
 .sources li{margin:12px 0;font-size:.92rem}
-footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);font-size:.83rem}
-sup {
-  font: 600 .48em "DM Sans", sans-serif;
-  color: var(--muted);
-  vertical-align: super;
-  letter-spacing: 0;
+
+footer{
+  border-top:1px solid var(--line);
+  padding:25px 0 40px;
+  color:var(--muted);
+  font-size:.83rem;
+}
+
+sup{
+  font:600 .48em "DM Sans",sans-serif;
+  color:var(--muted);
+  vertical-align:super;
+  letter-spacing:0;
 }
 
 @media(max-width:700px){
- .page{padding:0 20px}
- header{padding:54px 0 42px}
- .section-head{grid-template-columns:65px minmax(0,1fr);gap:14px}
- .letter{font-size:4rem;padding-right:10px}
- .content{margin-left:0}
- section{padding:45px 0}
- table:not(.directory){font-size:.82rem}
- th,td{padding:9px 8px}
+  .page{padding:0 20px}
+  header{padding:54px 0 42px}
+  .section-head{
+    grid-template-columns:65px minmax(0,1fr);
+    gap:14px;
+  }
+  .letter{font-size:4rem;padding-right:10px}
+  .content{margin-left:0}
+  section{padding:45px 0}
+  table:not(.directory){font-size:.82rem}
+  th,td{padding:9px 8px}
+  .calm-intro{margin-top:38px}
+  .calm-letters{gap:15px}
+  .calm-letters div{gap:7px}
+  .calm-letters p{font-size:.66rem}
 }
 
 @media print{
- @page{size:letter;margin:0.55in}
- body{background:white;color:#1f3029;font-size:10pt}
- .page{max-width:none;padding:0}
- .topline{display:none}
- .download-button{display:none}
- header{padding:20px 0}
- h1{font-size:34pt}
- section{padding:22px 0;break-inside:auto}
- .section-head{grid-template-columns:55px 1fr;gap:12px}
- .letter{font-size:40pt}
- .content{margin-left:67px}
- .directory-wrap{overflow:visible}
- .directory{min-width:0;font-size:6.2pt}
- .directory th,.directory td{padding:4px 3px}
- a{color:inherit;text-decoration:none}
- .sources{padding:20px 0}
- .panel{break-inside:avoid}
+  @page{size:letter;margin:0.55in}
+  body{background:white;color:#1f3029;font-size:10pt}
+  .page{max-width:none;padding:0}
+  .topline{display:none}
+  .download-button{display:none}
+  header{padding:20px 0}
+  h1{font-size:34pt}
+  .calm-intro{margin-top:22px;padding-top:15px}
+  .calm-intro h2{font-size:19pt}
+  .calm-letters span{font-size:25pt}
+  section{padding:22px 0;break-inside:auto}
+  .section-head{grid-template-columns:55px 1fr;gap:12px}
+  .letter{font-size:40pt}
+  .content{margin-left:67px}
+  .directory-wrap{overflow:visible}
+  .directory{min-width:0;font-size:6.2pt}
+  .directory th,.directory td{padding:4px 3px}
+  a{color:inherit;text-decoration:none}
+  .sources{padding:20px 0}
+  .panel{break-inside:avoid}
 }
 </style>
 </head>
 
 <body>
 <div class="topline"></div>
+
 <main class="page">
 
 <header>
- <h1>Found a Wild Animal?</h1>
- <h4>Keep CALM</h4>
- <p><strong>Wild animals that look hurt or alone are often okay.</strong></p>
- <button class="download-button" onclick="window.print()">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 3v12m0 0 4-4m-4 4-4-4"/>
-    <path d="M4 17v3h16v-3"/>
-  </svg>
-  Download here
- </button>
+  <h1>Found a Wild Animal?</h1>
+  <h4>Keep CALM</h4>
+  <p><strong>Wild animals that look hurt or alone are often okay.</strong></p>
+
+  <button class="download-button" onclick="window.print()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3v12m0 0 4-4m-4 4-4-4"/>
+      <path d="M4 17v3h16v-3"/>
+    </svg>
+    Download here
+  </button>
+
+  <div class="calm-intro">
+    <h2>KEEP CALM</h2>
+
+    <div class="calm-letters">
+      <div><span>C</span><p>CHECK</p></div>
+      <div><span>A</span><p>ASK</p></div>
+      <div><span>L</span><p>LISTEN</p></div>
+      <div><span>M</span><p>MOVE</p></div>
+    </div>
+  </div>
 </header>
 
 <section>
@@ -138,6 +377,7 @@ sup {
 <p>Watch for cars, people, and pets. Keep dogs and cats away.</p>
 <p>Stay out of reach. Even baby animals bite and scratch.</p>
 <p>Ask: is it hurt, or just alone?</p>
+
 <h3>CALL NOW if...</h3>
 <ul>
 <li>Something hit it, it is bleeding, or a leg or wing looks broken</li>
@@ -151,6 +391,7 @@ sup {
 <li>A baby squirrel is alone. Look for its nest and other babies first.</li>
 <li>An opossum measuring around a dollar in length from the tip of its nose to the base of its tail is alone</li>
 </ul>
+
 <h3>OBSERVE FIRST. These are often okay:</h3>
 <table>
 <thead><tr><th>Animal</th><th>What to do</th></tr></thead>
@@ -162,6 +403,7 @@ sup {
 <tr><td>Fawn (baby deer)</td><td>If it is lying still and alone, its mom is likely close. Stay back, stay out of sight, and keep dogs away. Do not touch or feed it.</td></tr>
 </tbody>
 </table>
+
 <p><b>CALL NOW if</b> it is hurt, in danger, its parent never comes back, or <b>you are not sure.</b></p>
 </div>
 </section>
@@ -176,6 +418,7 @@ sup {
 <li>Many only take certain animals.</li>
 <li>Most cannot meet you to collect it. Prepare to bring the animal to them.</li>
 </ul>
+
 <h3>Have this information ready to share:</h3>
 <ul>
 <li>What kind of animal it is, and how big</li>
@@ -193,6 +436,7 @@ sup {
 <div class="section-head"><div class="letter">L</div><h2>LISTEN to how to collect it <sup>[1, 4–6]</sup></h2></div>
 <div class="content">
 <p><b>Every animal is different.</b> You may need to use different tools or techniques depending on the situation and the animal you are dealing with. <b>Do not try to catch it before they answer.</b></p>
+
 <h3>Do not try to collect the following:</h3>
 <ul>
 <li>Bats</li>
@@ -229,9 +473,14 @@ sup {
 <section>
 <div class="content">
 <h2>WHO TO CALL <sup>[1]</sup></h2>
+
 <div class="directory-wrap">
 <table class="directory">
-<thead><tr><th>County</th><th>City</th><th>Name</th><th>Phone</th><th>Mammals</th><th>Bird</th><th>Amphibian-Reptile</th><th>Notes</th></tr></thead>
+<thead>
+<tr>
+<th>County</th><th>City</th><th>Name</th><th>Phone</th><th>Mammals</th><th>Bird</th><th>Amphibian-Reptile</th><th>Notes</th>
+</tr>
+</thead>
 <tbody>
 <tr><td>Alameda</td><td>Hayward</td><td><a href="https://haywardrec.org/" target="_blank" rel="noopener">Sulphur Creek Nature Center</a></td><td><a href="tel:5108816747">(510) 881-6747</a></td><td>Yes</td><td>Yes</td><td>No</td><td></td></tr>
 <tr><td>Alameda</td><td>Newark</td><td><a href="https://www.ohlonehumanesociety.org/wildlife-rehabilitation/" target="_blank" rel="noopener">Ohlone Humane Society</a></td><td><a href="tel:5107979449">(510) 797-9449</a></td><td>Yes</td><td>Yes</td><td>Yes</td><td></td></tr>
@@ -307,6 +556,7 @@ sup {
 </tbody>
 </table>
 </div>
+
 <p class="source-note">Facility names, contact details, species categories, and notes are reproduced from the California Department of Fish and Wildlife directory. Contact a facility before transporting an animal; acceptance and contact information can change.</p>
 </div>
 </section>
@@ -314,7 +564,9 @@ sup {
 <section>
 <div class="content">
 <h2>IF YOU GET HURT <sup>[7, 8]</sup></h2>
-<div class="panel alert"><p><strong>Stop what you are doing.</strong></p></div>
+<div class="panel alert">
+<p><strong>Stop what you are doing.</strong></p>
+</div>
 <ul>
 <li><strong>Bitten or scratched?</strong> Wash it with soap and water right away. Then get medical advice.</li>
 <li><strong>A bat touched you, or any wild animal bit you?</strong> Also call animal control or your county health department.</li>
@@ -341,7 +593,6 @@ sup {
 <li><strong>Centers for Disease Control and Prevention.</strong> <a href="https://www.cdc.gov/rabies/when-to-seek-care/" target="_blank" rel="noopener">Rabies Prevention and Control: When to Seek Care</a>.</li>
 <li><strong>Animal Help Now.</strong> <a href="https://ahnow.org/" target="_blank" rel="noopener">Wildlife emergency resource</a>.</li>
 </ol>
-<p><em>Information current as of December 2026.</em></p>
 </div>
 </section>
 
